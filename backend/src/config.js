@@ -7,7 +7,8 @@ const DEV_JWT_SECRET = 'dev-only-secret-change-me';
 export const config = {
   env: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT ?? 4000),
-  jwtSecret: process.env.JWT_SECRET ?? DEV_JWT_SECRET,
+  // `||` (not `??`) so an empty JWT_SECRET= also counts as unset.
+  jwtSecret: process.env.JWT_SECRET || DEV_JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
   // Cost factor for password hashing; the test suite lowers it for speed.
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS ?? 10),
