@@ -63,6 +63,17 @@ export const updateEventSchema = z
     message: 'Provide at least one field to update',
   });
 
+const WHOLE_SEATS = 'Number of seats must be a whole number';
+
+/** Body of POST /api/events/:id/add-seats. */
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({ error: WHOLE_SEATS })
+    .int(WHOLE_SEATS)
+    .min(1, 'You must add at least 1 seat')
+    .max(1_000_000, 'Number of seats is too large'),
+});
+
 /** Treats `?field=` (empty string) the same as the field being absent. */
 const optionalQueryParam = (schema) =>
   z.preprocess((value) => (value === '' ? undefined : value), schema.optional());

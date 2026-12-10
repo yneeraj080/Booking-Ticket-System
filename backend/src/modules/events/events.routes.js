@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { requireRole } from '../../middleware/auth.js';
 import { validateBody, validateParams, validateQuery } from '../../middleware/validate.js';
 import {
+  addSeatsSchema,
   createEventSchema,
   eventIdParamsSchema,
   searchEventsQuerySchema,
@@ -34,6 +35,10 @@ export function createEventsRouter({ eventsService }) {
 
   router.put('/:id', adminOnly, withEventId, validateBody(updateEventSchema), async (req, res) => {
     res.json(await eventsService.updateEvent(req.validatedParams.id, req.body));
+  });
+
+  router.post('/:id/add-seats', adminOnly, withEventId, validateBody(addSeatsSchema), async (req, res) => {
+    res.json(await eventsService.addSeats(req.validatedParams.id, req.body.seats));
   });
 
   router.delete('/:id', adminOnly, withEventId, async (req, res) => {

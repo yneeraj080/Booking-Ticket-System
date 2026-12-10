@@ -27,6 +27,12 @@ export function createEventsService({ prisma }) {
   const updateEvent = (id, changes) =>
     writeEvent(() => prisma.event.update({ where: { id }, data: changes }), changes.code);
 
+  /** Atomic increment, so it is safe alongside concurrent bookings. */
+  const addSeats = (id, seats) =>
+    writeEvent(() =>
+      prisma.event.update({ where: { id }, data: { seatsAvailable: { increment: seats } } }),
+    );
+
   async function deleteEvent(id) {
     await writeEvent(() => prisma.event.delete({ where: { id } }));
   }
@@ -60,5 +66,13 @@ export function createEventsService({ prisma }) {
     return toEventResponse(event);
   }
 
-  return { createEvent, updateEvent, deleteEvent, listUpcoming, searchUpcoming, getEvent };
+  return {
+    createEvent,
+    updateEvent,
+    addSeats,
+    deleteEvent,
+    listUpcoming,
+    searchUpcoming,
+    getEvent,
+  };
 }
