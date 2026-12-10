@@ -1,6 +1,6 @@
 import { ForbiddenError, UnauthorizedError } from '../errors.js';
 import { verifyToken } from '../lib/tokens.js';
-import { toPublicUser } from '../modules/auth/auth.service.js';
+import { toPublicUser } from '../modules/auth/user.presenter.js';
 
 /**
  * Requires a valid `Authorization: Bearer <jwt>` header and attaches the

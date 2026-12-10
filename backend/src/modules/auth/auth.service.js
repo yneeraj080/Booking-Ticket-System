@@ -3,11 +3,7 @@ import { config } from '../../config.js';
 import { ConflictError, UnauthorizedError } from '../../errors.js';
 import { isUniqueViolation } from '../../lib/prismaErrors.js';
 import { signToken } from '../../lib/tokens.js';
-
-/** The subset of a user record that is safe to send to clients. */
-export function toPublicUser(user) {
-  return { id: user.id, name: user.name, email: user.email, role: user.role };
-}
+import { toPublicUser } from './user.presenter.js';
 
 /** Registration and login business logic. */
 export function createAuthService({ prisma }) {

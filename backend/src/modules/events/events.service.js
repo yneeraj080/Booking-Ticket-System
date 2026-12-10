@@ -1,22 +1,6 @@
 import { ConflictError } from '../../errors.js';
 import { isUniqueViolation } from '../../lib/prismaErrors.js';
-
-/** Shapes a database event for API responses (Decimal price -> number, dates -> ISO). */
-export function toEventResponse(event) {
-  return {
-    id: event.id,
-    code: event.code,
-    name: event.name,
-    venue: event.venue,
-    category: event.category,
-    description: event.description,
-    startsAt: event.startsAt.toISOString(),
-    ticketPrice: Number(event.ticketPrice),
-    seatsAvailable: event.seatsAvailable,
-    createdAt: event.createdAt.toISOString(),
-    updatedAt: event.updatedAt.toISOString(),
-  };
-}
+import { toEventResponse } from './event.presenter.js';
 
 const duplicateCode = (code) => new ConflictError(`An event with code ${code} already exists`);
 
