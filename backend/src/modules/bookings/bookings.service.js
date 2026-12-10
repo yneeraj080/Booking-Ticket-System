@@ -1,6 +1,21 @@
 import { ConflictError, ForbiddenError, NotFoundError } from '../../errors.js';
 import { toBookingResponse } from './booking.presenter.js';
 
+/**
+ * Row locks (SELECT ... FOR UPDATE) held until the surrounding transaction ends.
+ * Concurrent transactions touching the same row wait their turn. Each returns
+ * false when the row does not exist.
+ */
+async function lockEventRow(tx, id) {
+  const rows = await tx.$queryRaw`SELECT id FROM "Event" WHERE id = ${id} FOR UPDATE`;
+  return rows.length > 0;
+}
+
+async function lockBookingRow(tx, id) {
+  const rows = await tx.$queryRaw`SELECT id FROM "Booking" WHERE id = ${id} FOR UPDATE`;
+  return rows.length > 0;
+}
+
 /** Throws if `tickets` cannot be booked for `event` right now. */
 function assertBookable(event, tickets, now) {
   if (event.startsAt <= now) throw new ConflictError('This event has already started');
@@ -29,8 +44,7 @@ export function createBookingsService({ prisma }) {
    */
   function bookTickets({ userId, eventId, tickets }) {
     return prisma.$transaction(async (tx) => {
-      const locked = await tx.$queryRaw`SELECT id FROM "Event" WHERE id = ${eventId} FOR UPDATE`;
-      if (locked.length === 0) throw new NotFoundError('Event not found');
+      if (!(await lockEventRow(tx, eventId))) throw new NotFoundError('Event not found');
 
       const event = await tx.event.findUnique({ where: { id: eventId } });
       assertBookable(event, tickets, new Date());
@@ -73,8 +87,7 @@ export function createBookingsService({ prisma }) {
    */
   function cancelBooking({ bookingId, userId }) {
     return prisma.$transaction(async (tx) => {
-      const locked = await tx.$queryRaw`SELECT id FROM "Booking" WHERE id = ${bookingId} FOR UPDATE`;
-      if (locked.length === 0) throw new NotFoundError('Booking not found');
+      if (!(await lockBookingRow(tx, bookingId))) throw new NotFoundError('Booking not found');
 
       const booking = await tx.booking.findUnique({
         where: { id: bookingId },

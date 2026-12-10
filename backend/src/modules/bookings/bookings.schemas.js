@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { idParamsSchema } from '../../lib/schemas.js';
 
 const WHOLE_NUMBER = 'Number of tickets must be a whole number';
 
@@ -11,9 +12,4 @@ export const bookTicketsSchema = z.object({
 });
 
 /** Route parameter `:id` of /api/bookings/:id/... */
-export const bookingIdParamsSchema = z.object({
-  id: z.coerce
-    .number({ error: 'Booking id must be a number' })
-    .int('Booking id must be a whole number')
-    .positive('Booking id must be positive'),
-});
+export const bookingIdParamsSchema = idParamsSchema('Booking');
