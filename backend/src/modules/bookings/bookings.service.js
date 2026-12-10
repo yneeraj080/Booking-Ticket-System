@@ -1,4 +1,4 @@
-import { ConflictError, NotFoundError } from '../../errors.js';
+import { ConflictError, ForbiddenError, NotFoundError } from '../../errors.js';
 import { toBookingResponse } from './booking.presenter.js';
 
 /** Throws if `tickets` cannot be booked for `event` right now. */
@@ -8,6 +8,15 @@ function assertBookable(event, tickets, now) {
   if (tickets > event.seatsAvailable) {
     const seats = event.seatsAvailable === 1 ? '1 seat is' : `${event.seatsAvailable} seats are`;
     throw new ConflictError(`Only ${seats} available`);
+  }
+}
+
+/** Throws unless `userId` may cancel `booking` right now. */
+function assertCancellable(booking, userId, now) {
+  if (booking.userId !== userId) throw new ForbiddenError('You can only cancel your own bookings');
+  if (booking.status === 'cancelled') throw new ConflictError('This booking is already cancelled');
+  if (booking.event.startsAt <= now) {
+    throw new ConflictError('Bookings cannot be cancelled after the event has started');
   }
 }
 
@@ -57,5 +66,35 @@ export function createBookingsService({ prisma }) {
     return bookings.map((booking) => toBookingResponse(booking, now));
   }
 
-  return { bookTickets, listForUser };
+  /**
+   * Cancels a booking and returns its tickets to the event. The booking row is
+   * locked first, so two simultaneous cancel requests cannot both succeed and
+   * return the seats twice.
+   */
+  function cancelBooking({ bookingId, userId }) {
+    return prisma.$transaction(async (tx) => {
+      const locked = await tx.$queryRaw`SELECT id FROM "Booking" WHERE id = ${bookingId} FOR UPDATE`;
+      if (locked.length === 0) throw new NotFoundError('Booking not found');
+
+      const booking = await tx.booking.findUnique({
+        where: { id: bookingId },
+        include: { event: true },
+      });
+      const now = new Date();
+      assertCancellable(booking, userId, now);
+
+      await tx.event.update({
+        where: { id: booking.eventId },
+        data: { seatsAvailable: { increment: booking.tickets } },
+      });
+      const cancelled = await tx.booking.update({
+        where: { id: bookingId },
+        data: { status: 'cancelled', cancelledAt: now },
+        include: { event: true },
+      });
+      return toBookingResponse(cancelled, now);
+    });
+  }
+
+  return { bookTickets, listForUser, cancelBooking };
 }

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { validateBody, validateParams } from '../../middleware/validate.js';
 import { eventIdParamsSchema } from '../events/events.schemas.js';
-import { bookTicketsSchema } from './bookings.schemas.js';
+import { bookingIdParamsSchema, bookTicketsSchema } from './bookings.schemas.js';
 
 /** Booking routes nested under an event: mounted at /api/events (behind authentication). */
 export function createEventBookingsRouter({ bookingsService }) {
@@ -30,6 +30,14 @@ export function createBookingsRouter({ bookingsService }) {
 
   router.get('/me', async (req, res) => {
     res.json(await bookingsService.listForUser(req.user.id));
+  });
+
+  router.post('/:id/cancel', validateParams(bookingIdParamsSchema), async (req, res) => {
+    const booking = await bookingsService.cancelBooking({
+      bookingId: req.validatedParams.id,
+      userId: req.user.id,
+    });
+    res.json(booking);
   });
 
   return router;
