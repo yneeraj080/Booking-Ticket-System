@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3323CC',
+        'primary-container': '#F2EFFF',
+        'on-primary-container': '#1D00A5',
+        'surface': '#FFFFFF',
+        'surface-background': '#F7F6F2',
+        'surface-container': '#F4EFF5',
+        'surface-container-high': '#E5E1E7',
+        'on-surface': '#1C1B1F',
+        'on-surface-muted': '#605D62',
+        'outline': '#C9C5CB',
+        'outline-variant': '#E5E1E7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'cat-concert-from': '#EC4899',
+        'cat-concert-to': '#F97316',
+        'cat-concert-bg': '#FDF2F8',
+        'cat-concert-text': '#9D174D',
+        'cat-conference-from': '#2563EB',
+        'cat-conference-to': '#06B6D4',
+        'cat-conference-bg': '#EFF6FF',
+        'cat-conference-text': '#1E40AF',
+        'cat-sports-from': '#16A34A',
+        'cat-sports-to': '#84CC16',
+        'cat-sports-bg': '#F0FDF4',
+        'cat-sports-text': '#166534',
+        'cat-theatre-from': '#7C3AED',
+        'cat-theatre-to': '#A855F7',
+        'cat-theatre-bg': '#F5F3FF',
+        'cat-theatre-text': '#5B21B6',
+        'cat-comedy-from': '#EAB308',
+        'cat-comedy-to': '#F59E0B',
+        'cat-comedy-bg': '#FEFCE8',
+        'cat-comedy-text': '#854D0E',
+        'cat-festival-from': '#F97316',
+        'cat-festival-to': '#EF4444',
+        'cat-festival-bg': '#FFF7ED',
+        'cat-festival-text': '#9A3412',
+        'cat-other-from': '#64748B',
+        'cat-other-to': '#475569',
+        'cat-other-bg': '#F1F5F9',
+        'cat-other-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-price-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-price': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left vibrant illustration & gradient panel -->
+    <aside class="relative hidden lg:flex flex-col justify-between p-gutter-xl overflow-hidden bg-primary">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE9Zfr0c2n8YdOsUTo0pnhezmLVCGCrVqv4CYnFpBdmvoKRwag2o7gs9y-JYOf6OzwuNj_EzqZzSGrmmgo5qIvYy8fIGwLPYAgUYj5T6WGj1-0Be2CWdYbYEaE_KuE6WC36x4Rx7wGS8cSkd9mW1R03qtzQKnuaw2h6kXjJypv1EchkOEt4Qlp6JPwsZE4oxAEpw2dX8ZCi9LA7T3NzmF46JEJacw2-RmkVdhXtnd7HNTBEkSQ58nkbeuPu8KmPg" alt="Vibrant live concert stage with spotlights and floating event tickets" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/40 to-primary/50" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface text-primary shadow-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">confirmation_number</span>
+        </span>
+        <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">StagePass</span>
+      </div>
+
+      <div class="relative z-10 max-w-md flex flex-col gap-gutter-md">
+        <h1 class="font-display text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+          Your next live experience starts here
+        </h1>
+        <p class="font-body text-body-lg text-on-primary/90 text-pretty" data-design-text-token="body-lg">
+          Book verified tickets for concerts, theatre, stand-up comedy, sports finals, and festivals across India in seconds.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right login card -->
+    <main class="flex flex-col items-center justify-center p-gutter-lg sm:p-gutter-xl bg-surface-background">
+      <div class="w-full max-w-md bg-surface rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm lg:hidden mb-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">StagePass</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome back</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Log in to manage your bookings and reserve seats.</p>
+        </div>
+
+        <!-- Error state alert banner -->
+        <div role="alert" class="flex items-center gap-gutter-sm rounded-md bg-error-container border border-error/30 px-3.5 py-3 text-on-error-container">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">error</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Invalid email or password</span>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <label class="flex flex-col gap-gutter-xs" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
+            <input type="email" value="aarav.mehta@stagepass.in" placeholder="you@example.com" autocomplete="email" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+            <input type="password" value="••••••••••" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-gutter-sm w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log in</span>
+          </button>
+        </form>
+
+        <p class="text-center font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          New here?
+          <a href="../register/Register.html" class="font-label text-label-lg text-primary hover:text-primary-hover underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

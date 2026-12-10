@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming events — StagePass</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3323CC',
+        'primary-container': '#F2EFFF',
+        'on-primary-container': '#1D00A5',
+        'surface': '#FFFFFF',
+        'surface-background': '#F7F6F2',
+        'surface-container': '#F4EFF5',
+        'surface-container-high': '#E5E1E7',
+        'on-surface': '#1C1B1F',
+        'on-surface-muted': '#605D62',
+        'outline': '#C9C5CB',
+        'outline-variant': '#E5E1E7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003916',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#532200',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+        'cat-concert-from': '#EC4899',
+        'cat-concert-to': '#F97316',
+        'cat-concert-bg': '#FDF2F8',
+        'cat-concert-text': '#9D174D',
+        'cat-conference-from': '#2563EB',
+        'cat-conference-to': '#06B6D4',
+        'cat-conference-bg': '#EFF6FF',
+        'cat-conference-text': '#1E40AF',
+        'cat-sports-from': '#16A34A',
+        'cat-sports-to': '#84CC16',
+        'cat-sports-bg': '#F0FDF4',
+        'cat-sports-text': '#166534',
+        'cat-theatre-from': '#7C3AED',
+        'cat-theatre-to': '#A855F7',
+        'cat-theatre-bg': '#F5F3FF',
+        'cat-theatre-text': '#5B21B6',
+        'cat-comedy-from': '#EAB308',
+        'cat-comedy-to': '#F59E0B',
+        'cat-comedy-bg': '#FEFCE8',
+        'cat-comedy-text': '#854D0E',
+        'cat-festival-from': '#F97316',
+        'cat-festival-to': '#EF4444',
+        'cat-festival-bg': '#FFF7ED',
+        'cat-festival-text': '#9A3412',
+        'cat-other-from': '#64748B',
+        'cat-other-to': '#475569',
+        'cat-other-bg': '#F1F5F9',
+        'cat-other-text': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-price-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-price': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-code': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-full flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="Events.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">StagePass</span>
+          </a>
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-sm">
+            <a href="Events.html" aria-current="page" class="px-3 py-1.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Events</a>
+            <a href="../my-bookings/MyBookings.html" class="px-3 py-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">My Bookings</a>
+            <a href="../admin-dashboard/AdminDashboard.html" class="px-3 py-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Admin</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Aarav Mehta</span>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+              <span class="font-label text-label-md" data-design-text-token="label-md">ADMIN</span>
+            </span>
+          </div>
+          <a href="../login/Login.html" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded border border-outline bg-surface text-on-surface hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Upcoming events</h1>
+        <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+          Discover live concerts, tech conferences, sports finals, theatre, comedy, and festivals near you.
+        </p>
+      </section>
+
+      <!-- Filter Bar -->
+      <section aria-label="Event filters" class="bg-surface rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search events by name" class="w-full rounded-md border border-outline bg-surface pl-10 pr-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Venue</span>
+            <input type="text" placeholder="Any city or venue" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category</span>
+            <select class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <option>All categories</option>
+              <option>Concert</option>
+              <option>Conference</option>
+              <option>Sports</option>
+              <option>Theatre</option>
+              <option>Comedy</option>
+              <option>Festival</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <div class="md:col-span-2 flex justify-end">
+            <button type="button" class="px-3 py-2 rounded text-primary hover:bg-primary-container font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-design-text-token="label-lg">
+              Clear filters
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Date from</span>
+            <input type="date" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Date to</span>
+            <input type="date" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Min price (₹)</span>
+            <input type="number" placeholder="0" min="0" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 font-mono text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Max price (₹)</span>
+            <input type="number" placeholder="5,000" min="0" class="w-full rounded-md border border-outline bg-surface px-3.5 py-2 font-mono text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </label>
+        </div>
+      </section>
+
+      <!-- Event Cards Grid (3 per row on desktop) -->
+      <section aria-label="Events list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1: Indie Rock Night (Concert) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-state-change hover:-translate-y-0.5">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-concert-from to-cat-concert-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-concert-bg text-cat-concert-text font-label text-label-md" data-design-text-token="label-md">Concert</span>
+                  <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">120 seats left</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Indie Rock Night</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Blue Frog, Mumbai</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Sat, 14 Dec, 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface tabular-nums" data-design-text-token="mono-price-lg">₹799</span>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book tickets</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: React Summit India (Conference) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-state-change hover:-translate-y-0.5">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-conference-from to-cat-conference-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-conference-bg text-cat-conference-text font-label text-label-md" data-design-text-token="label-md">Conference</span>
+                  <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">300 seats left</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">React Summit India</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">NESCO Centre, Mumbai</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Tue, 22 Dec, 9:00 AM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface tabular-nums" data-design-text-token="mono-price-lg">₹2,499</span>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book tickets</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: City T20 League Final (Sports - Few left) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-state-change hover:-translate-y-0.5">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-sports-from to-cat-sports-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-sports-bg text-cat-sports-text font-label text-label-md" data-design-text-token="label-md">Sports</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Few left</span>
+                    <span class="font-body text-body-md text-on-warning-container tabular-nums" data-design-text-token="body-md">5 seats left</span>
+                  </div>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">City T20 League Final</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Wankhede Stadium, Mumbai</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Wed, 30 Dec, 6:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface tabular-nums" data-design-text-token="mono-price-lg">₹1,500</span>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book tickets</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4: Hamlet (Theatre - Sold out) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-theatre-from to-cat-theatre-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-theatre-bg text-cat-theatre-text font-label text-label-md" data-design-text-token="label-md">Theatre</span>
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">Sold out</span>
+                    <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">0 seats</span>
+                  </div>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Hamlet</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Prithvi Theatre, Juhu</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Sat, 19 Dec, 7:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface-muted tabular-nums" data-design-text-token="mono-price-lg">₹650</span>
+            </div>
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-surface-container-high text-on-surface-muted border border-outline-variant cursor-not-allowed">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sold out</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5: Friday Stand-up Special (Comedy) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-state-change hover:-translate-y-0.5">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-comedy-from to-cat-comedy-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-comedy-bg text-cat-comedy-text font-label text-label-md" data-design-text-token="label-md">Comedy</span>
+                  <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">80 seats left</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Friday Stand-up Special</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">The Habitat, Khar</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Sat, 12 Dec, 9:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface tabular-nums" data-design-text-token="mono-price-lg">₹499</span>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book tickets</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6: Sunset Electronic Festival (Festival) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between transition-transform duration-state-change hover:-translate-y-0.5">
+          <div>
+            <div class="h-1.5 w-full bg-gradient-to-r from-cat-festival-from to-cat-festival-to" aria-hidden="true"></div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cat-festival-bg text-cat-festival-text font-label text-label-md" data-design-text-token="label-md">Festival</span>
+                  <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">1,000 seats left</span>
+                </div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sunset Electronic Festival</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm text-on-surface-muted">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                  <span class="font-body text-body-md" data-design-text-token="body-md">Vagator Beach, Goa</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">Thu, 14 Jan, 4:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-md">
+            <div class="flex items-baseline justify-between border-t border-outline-variant pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Price</span>
+              <span class="font-mono text-mono-price-lg text-on-surface tabular-nums" data-design-text-token="mono-price-lg">₹3,200</span>
+            </div>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book tickets</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
