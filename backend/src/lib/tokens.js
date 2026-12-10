@@ -11,3 +11,8 @@ export function signToken(user) {
     expiresIn: config.jwtExpiresIn,
   });
 }
+
+/** Returns the decoded payload, or throws if the token is malformed, tampered with or expired. */
+export function verifyToken(token) {
+  return jwt.verify(token, config.jwtSecret);
+}

@@ -24,3 +24,31 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+enum Category {
+  concert
+  conference
+  sports
+  theatre
+  comedy
+  festival
+  other
+}
+
+model Event {
+  id             Int      @id @default(autoincrement())
+  /// Human-friendly unique identifier, stored upper-case (e.g. "ROCK-2027").
+  code           String   @unique
+  name           String
+  venue          String
+  category       Category
+  description    String?
+  startsAt       DateTime
+  ticketPrice    Decimal  @db.Decimal(10, 2)
+  /// Never negative: also enforced by a CHECK constraint in the migration.
+  seatsAvailable Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([startsAt])
+}
