@@ -19,3 +19,9 @@ export const registerSchema = z.object({
     .min(8, 'Password must be at least 8 characters')
     .max(72, 'Password must be at most 72 characters'),
 });
+
+/** Body of POST /api/auth/login. */
+export const loginSchema = z.object({
+  email,
+  password: z.string({ error: 'Password is required' }).min(1, 'Password is required'),
+});

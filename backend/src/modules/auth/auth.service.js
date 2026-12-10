@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { config } from '../../config.js';
-import { ConflictError } from '../../errors.js';
+import { ConflictError, UnauthorizedError } from '../../errors.js';
 import { isUniqueViolation } from '../../lib/prismaErrors.js';
 import { signToken } from '../../lib/tokens.js';
 
@@ -30,5 +30,15 @@ export function createAuthService({ prisma }) {
     }
   }
 
-  return { register };
+  async function login({ email, password }) {
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    // Same error for "no such user" and "wrong password" so emails cannot be probed.
+    const passwordMatches = user ? await bcrypt.compare(password, user.passwordHash) : false;
+    if (!passwordMatches) throw new UnauthorizedError('Invalid email or password');
+
+    return { user: toPublicUser(user), token: signToken(user) };
+  }
+
+  return { register, login };
 }
