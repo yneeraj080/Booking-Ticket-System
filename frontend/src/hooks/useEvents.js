@@ -1,5 +1,14 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { hasActiveFilters, listEvents, searchEvents, toSearchQuery } from '../api/events.js';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  addSeats,
+  createEvent,
+  deleteEvent,
+  hasActiveFilters,
+  listEvents,
+  searchEvents,
+  toSearchQuery,
+  updateEvent,
+} from '../api/events.js';
 
 /** Cache key prefix for every event list; invalidate it after anything changes seats or events. */
 export const EVENTS_KEY = ['events'];
@@ -16,3 +25,17 @@ export function useEventsQuery(filters = {}) {
     placeholderData: keepPreviousData,
   });
 }
+
+/** Admin write operations. Each one refreshes every cached event list when it succeeds. */
+function useEventMutation(mutationFn) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: EVENTS_KEY }),
+  });
+}
+
+export const useCreateEvent = () => useEventMutation(createEvent);
+export const useUpdateEvent = () => useEventMutation(({ id, changes }) => updateEvent(id, changes));
+export const useDeleteEvent = () => useEventMutation(deleteEvent);
+export const useAddSeats = () => useEventMutation(({ id, seats }) => addSeats(id, seats));

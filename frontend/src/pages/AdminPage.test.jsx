@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mockApi } from '../test/fetchMock.js';
 import { buildEvent } from '../test/fixtures.js';
@@ -62,7 +62,8 @@ describe('creating an event', () => {
     await user.type(within(dialog).getByLabelText('Name'), 'Jazz by the Bay');
     await user.type(within(dialog).getByLabelText('Venue'), 'NCPA, Mumbai');
     await user.selectOptions(within(dialog).getByLabelText('Category'), 'concert');
-    await user.type(within(dialog).getByLabelText('Date & time'), '2027-02-20T19:30');
+    // user-event cannot type into datetime-local inputs, so set it the way the picker does.
+    fireEvent.change(within(dialog).getByLabelText('Date & time'), { target: { value: '2027-02-20T19:30' } });
     await user.type(within(dialog).getByLabelText('Ticket price (₹)'), '1200');
     await user.type(within(dialog).getByLabelText('Seats available'), '250');
     await user.type(within(dialog).getByLabelText('Description'), 'Smooth jazz evening.');
