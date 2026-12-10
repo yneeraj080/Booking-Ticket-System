@@ -4,7 +4,8 @@
   "private": true,
   "description": "Full-stack Event Ticket Booking System (Express + PostgreSQL API, React + Tailwind SPA)",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "scripts": {
     "db:up": "docker compose up -d",
