@@ -1,0 +1,24 @@
+# Local PostgreSQL for development and tests.
+# Creates two databases: `ticketing` (dev) and `ticketing_test` (used by the test suite).
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ticketing-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: ticketing
+      POSTGRES_DB: ticketing
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketing"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
