@@ -55,6 +55,57 @@ const eventFields = {
 /** Body of POST /api/events. */
 export const createEventSchema = z.object(eventFields);
 
+/** Treats `?field=` (empty string) the same as the field being absent. */
+const optionalQueryParam = (schema) =>
+  z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Accepts `YYYY-MM-DD` or a full ISO date-time. A bare date expands to the
+ * start of that day (UTC) for `dateFrom` and the end of that day for `dateTo`,
+ * so date ranges are inclusive.
+ */
+const queryDate = (field, { endOfDay }) =>
+  z
+    .union([z.iso.date(), z.iso.datetime({ offset: true })], {
+      error: `${field} must be a date (YYYY-MM-DD) or an ISO 8601 date-time`,
+    })
+    .transform((value) =>
+      DATE_ONLY.test(value)
+        ? new Date(`${value}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}Z`)
+        : new Date(value),
+    );
+
+const queryPrice = (field) =>
+  z.coerce
+    .number({ error: `${field} must be a number` })
+    .min(0, `${field} cannot be negative`);
+
+/** Query string of GET /api/events/search. Every filter is optional and they combine with AND. */
+export const searchEventsQuerySchema = z
+  .object({
+    name: optionalQueryParam(z.string().trim().max(200)),
+    venue: optionalQueryParam(z.string().trim().max(200)),
+    category: optionalQueryParam(eventFields.category),
+    dateFrom: optionalQueryParam(queryDate('dateFrom', { endOfDay: false })),
+    dateTo: optionalQueryParam(queryDate('dateTo', { endOfDay: true })),
+    minPrice: optionalQueryParam(queryPrice('minPrice')),
+    maxPrice: optionalQueryParam(queryPrice('maxPrice')),
+  })
+  .superRefine(({ minPrice, maxPrice, dateFrom, dateTo }, ctx) => {
+    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['maxPrice'],
+        message: 'maxPrice must be greater than or equal to minPrice',
+      });
+    }
+    if (dateFrom && dateTo && dateFrom > dateTo) {
+      ctx.addIssue({ code: 'custom', path: ['dateTo'], message: 'dateTo must be on or after dateFrom' });
+    }
+  });
+
 /** Route parameter `:id`, shared by every per-event route. */
 export const eventIdParamsSchema = z.object({
   id: z.coerce
