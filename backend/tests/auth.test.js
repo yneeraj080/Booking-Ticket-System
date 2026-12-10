@@ -84,3 +84,51 @@ describe('POST /api/auth/register', () => {
     expect(await prisma.user.count()).toBe(0);
   });
 });
+
+describe('POST /api/auth/login', () => {
+  beforeEach(async () => {
+    await request(app).post('/api/auth/register').send(validUser);
+  });
+
+  it('returns a token and the profile for valid credentials', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: validUser.email, password: validUser.password });
+
+    expect(res.status).toBe(200);
+    expect(res.body.user).toMatchObject({ email: 'asha@example.com', role: 'USER' });
+    expect(jwt.verify(res.body.token, 'test-secret').sub).toBe(String(res.body.user.id));
+  });
+
+  it('accepts the email in any letter case', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'ASHA@EXAMPLE.COM', password: validUser.password });
+
+    expect(res.status).toBe(200);
+  });
+
+  it('rejects a wrong password with 401', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: validUser.email, password: 'wrong-password' });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.message).toBe('Invalid email or password');
+  });
+
+  it('rejects an unknown email with the same 401 message (no user enumeration)', async () => {
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'nobody@example.com', password: validUser.password });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.message).toBe('Invalid email or password');
+  });
+
+  it('rejects a request missing the password with 400', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email: validUser.email });
+
+    expect(res.status).toBe(400);
+  });
+});
