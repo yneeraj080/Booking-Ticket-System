@@ -32,7 +32,7 @@ Users browse and search upcoming events, book tickets and cancel their own booki
 
 ## Features
 
-**Users**
+### Users
 
 - Register and log in. A JWT is stored in the browser and expired sessions are handled gracefully.
 - Browse upcoming events on a responsive card grid. Category, date, venue, price and seats left are shown on each card, with a "Few left" badge at 10 seats or fewer.
@@ -42,13 +42,13 @@ Users browse and search upcoming events, book tickets and cancel their own booki
   - The Book button is disabled, with a clear label, when the event is sold out or has started.
 - View "My Bookings", then cancel a booking after a confirmation dialog. The seats return to the event immediately.
 
-**Admins**
+### Admins
 
 - A dashboard with summary stats (upcoming events, sold out, few left, total seats available) and an event table.
 - Create, edit and delete events. Edits send only the fields that changed.
 - Add seats to an event inline.
 
-**Quality**
+### Quality
 
 - Accessible UI:
   - labelled form fields with linked error messages
@@ -115,7 +115,7 @@ npm run dev:backend    # API on http://localhost:4000/api
 npm run dev:frontend   # SPA on http://localhost:5173
 ```
 
-Open http://localhost:5173 and log in with one of the demo accounts below.
+Open <http://localhost:5173> and log in with one of the demo accounts below.
 
 ### Useful scripts (from the repo root)
 
@@ -212,7 +212,7 @@ All filters are optional and combine with AND. Empty values are ignored, and onl
 
 ## Architecture
 
-```
+```text
 .
 ├── backend/
 │   ├── prisma/                 # schema, migrations (with CHECK constraints), seed
