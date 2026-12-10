@@ -2,6 +2,7 @@ import { CalendarX2, SearchX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { hasActiveFilters } from '../api/events.js';
+import { BookingModal } from '../components/events/BookingModal.jsx';
 import { EventCard, EventCardSkeleton } from '../components/events/EventCard.jsx';
 import { EventFilters } from '../components/events/EventFilters.jsx';
 import { PageHeader } from '../components/Layout.jsx';
@@ -37,7 +38,7 @@ export default function EventsPage() {
   const applied = useMemo(() => readFilters(searchParams), [searchParams]);
   const [draft, setDraft] = useState(applied);
   const debouncedDraft = useDebouncedValue(draft, 300);
-  const [, setSelectedEvent] = useState(null);
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   useEffect(() => {
     const next = toUrlParams(debouncedDraft);
@@ -103,6 +104,8 @@ export default function EventsPage() {
           </div>
         </section>
       )}
+
+      {selectedEvent && <BookingModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />}
     </>
   );
 }
