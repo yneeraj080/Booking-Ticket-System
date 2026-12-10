@@ -1,20 +1,34 @@
 import { ConflictError, NotFoundError } from '../../errors.js';
-import { isUniqueViolation } from '../../lib/prismaErrors.js';
+import { isRecordNotFound, isUniqueViolation } from '../../lib/prismaErrors.js';
 import { toEventResponse } from './event.presenter.js';
 
 const duplicateCode = (code) => new ConflictError(`An event with code ${code} already exists`);
+const eventNotFound = () => new NotFoundError('Event not found');
+
+/**
+ * Runs a write and translates Prisma's constraint errors into domain errors.
+ * The database (unique index on `code`, primary key) is the source of truth,
+ * so there is no racy "check first, then write" step.
+ */
+async function writeEvent(operation, code) {
+  try {
+    return toEventResponse(await operation());
+  } catch (error) {
+    if (isUniqueViolation(error)) throw duplicateCode(code);
+    if (isRecordNotFound(error)) throw eventNotFound();
+    throw error;
+  }
+}
 
 /** Event catalogue business logic. */
 export function createEventsService({ prisma }) {
-  async function createEvent(data) {
-    try {
-      const event = await prisma.event.create({ data });
-      return toEventResponse(event);
-    } catch (error) {
-      // The unique index on `code` is the source of truth, so no racy pre-check is needed.
-      if (isUniqueViolation(error)) throw duplicateCode(data.code);
-      throw error;
-    }
+  const createEvent = (data) => writeEvent(() => prisma.event.create({ data }), data.code);
+
+  const updateEvent = (id, changes) =>
+    writeEvent(() => prisma.event.update({ where: { id }, data: changes }), changes.code);
+
+  async function deleteEvent(id) {
+    await writeEvent(() => prisma.event.delete({ where: { id } }));
   }
 
   /**
@@ -42,9 +56,9 @@ export function createEventsService({ prisma }) {
 
   async function getEvent(id) {
     const event = await prisma.event.findUnique({ where: { id } });
-    if (!event) throw new NotFoundError('Event not found');
+    if (!event) throw eventNotFound();
     return toEventResponse(event);
   }
 
-  return { createEvent, listUpcoming, searchUpcoming, getEvent };
+  return { createEvent, updateEvent, deleteEvent, listUpcoming, searchUpcoming, getEvent };
 }

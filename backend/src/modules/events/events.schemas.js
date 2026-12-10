@@ -55,6 +55,14 @@ const eventFields = {
 /** Body of POST /api/events. */
 export const createEventSchema = z.object(eventFields);
 
+/** Body of PUT /api/events/:id: any subset of the event fields, but at least one. */
+export const updateEventSchema = z
+  .object(eventFields)
+  .partial()
+  .refine((data) => Object.values(data).some((value) => value !== undefined), {
+    message: 'Provide at least one field to update',
+  });
+
 /** Treats `?field=` (empty string) the same as the field being absent. */
 const optionalQueryParam = (schema) =>
   z.preprocess((value) => (value === '' ? undefined : value), schema.optional());

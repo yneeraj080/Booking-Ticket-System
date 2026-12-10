@@ -1,7 +1,12 @@
 import { Router } from 'express';
 import { requireRole } from '../../middleware/auth.js';
 import { validateBody, validateParams, validateQuery } from '../../middleware/validate.js';
-import { createEventSchema, eventIdParamsSchema, searchEventsQuerySchema } from './events.schemas.js';
+import {
+  createEventSchema,
+  eventIdParamsSchema,
+  searchEventsQuerySchema,
+  updateEventSchema,
+} from './events.schemas.js';
 
 /** HTTP layer for /api/events. Every route requires a logged-in user. */
 export function createEventsRouter({ eventsService, authenticate }) {
@@ -27,6 +32,15 @@ export function createEventsRouter({ eventsService, authenticate }) {
 
   router.get('/:id', withEventId, async (req, res) => {
     res.json(await eventsService.getEvent(req.validatedParams.id));
+  });
+
+  router.put('/:id', adminOnly, withEventId, validateBody(updateEventSchema), async (req, res) => {
+    res.json(await eventsService.updateEvent(req.validatedParams.id, req.body));
+  });
+
+  router.delete('/:id', adminOnly, withEventId, async (req, res) => {
+    await eventsService.deleteEvent(req.validatedParams.id);
+    res.status(204).end();
   });
 
   return router;
