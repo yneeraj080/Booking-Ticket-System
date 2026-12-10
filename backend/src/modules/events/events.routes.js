@@ -8,13 +8,11 @@ import {
   updateEventSchema,
 } from './events.schemas.js';
 
-/** HTTP layer for /api/events. Every route requires a logged-in user. */
-export function createEventsRouter({ eventsService, authenticate }) {
+/** HTTP layer for /api/events. Mounted behind authentication, so req.user is always set. */
+export function createEventsRouter({ eventsService }) {
   const router = Router();
   const adminOnly = requireRole('ADMIN');
   const withEventId = validateParams(eventIdParamsSchema);
-
-  router.use(authenticate);
 
   router.get('/', async (req, res) => {
     res.json(await eventsService.listUpcoming());
