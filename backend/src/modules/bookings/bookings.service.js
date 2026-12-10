@@ -46,5 +46,16 @@ export function createBookingsService({ prisma }) {
     });
   }
 
-  return { bookTickets };
+  /** All of a user's bookings (any status), most recent first. */
+  async function listForUser(userId) {
+    const bookings = await prisma.booking.findMany({
+      where: { userId },
+      include: { event: true },
+      orderBy: [{ bookedAt: 'desc' }, { id: 'desc' }],
+    });
+    const now = new Date();
+    return bookings.map((booking) => toBookingResponse(booking, now));
+  }
+
+  return { bookTickets, listForUser };
 }

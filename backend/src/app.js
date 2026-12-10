@@ -6,7 +6,7 @@ import { createAuthenticate } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createAuthService } from './modules/auth/auth.service.js';
-import { createEventBookingsRouter } from './modules/bookings/bookings.routes.js';
+import { createBookingsRouter, createEventBookingsRouter } from './modules/bookings/bookings.routes.js';
 import { createBookingsService } from './modules/bookings/bookings.service.js';
 import { createEventsRouter } from './modules/events/events.routes.js';
 import { createEventsService } from './modules/events/events.service.js';
@@ -35,6 +35,7 @@ export function createApp({ prisma = defaultPrisma } = {}) {
     createEventsRouter({ eventsService }),
     createEventBookingsRouter({ bookingsService }),
   );
+  app.use('/api/bookings', authenticate, createBookingsRouter({ bookingsService }));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

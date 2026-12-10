@@ -23,3 +23,14 @@ export function createEventBookingsRouter({ bookingsService }) {
 
   return router;
 }
+
+/** The current user's bookings: mounted at /api/bookings (behind authentication). */
+export function createBookingsRouter({ bookingsService }) {
+  const router = Router();
+
+  router.get('/me', async (req, res) => {
+    res.json(await bookingsService.listForUser(req.user.id));
+  });
+
+  return router;
+}
