@@ -116,6 +116,14 @@ describe('POST /api/events/:id/book', () => {
       expect(await prisma.booking.count()).toBe(0);
     });
 
+    it('uses a singular message when only one seat is left', async () => {
+      const event = await insertEvent({ seatsAvailable: 1 });
+
+      const res = await book(event.id, { tickets: 2 });
+
+      expect(res.body.error.message).toBe('Only 1 seat is available');
+    });
+
     it('rejects booking a sold-out event with 409', async () => {
       const event = await insertEvent({ seatsAvailable: 0 });
 
