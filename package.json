@@ -10,8 +10,13 @@
   "scripts": {
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
+    "db:migrate": "npm run db:deploy --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend",
     "dev:backend": "npm run dev --workspace backend",
     "dev:frontend": "npm run dev --workspace frontend",
-    "test": "npm test --workspaces --if-present"
+    "build": "npm run build --workspace frontend",
+    "test": "npm test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "test:report": "node scripts/test-report.mjs"
   }
 }
