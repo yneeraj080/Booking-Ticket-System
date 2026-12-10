@@ -1,4 +1,4 @@
-import { ConflictError } from '../../errors.js';
+import { ConflictError, NotFoundError } from '../../errors.js';
 import { isUniqueViolation } from '../../lib/prismaErrors.js';
 import { toEventResponse } from './event.presenter.js';
 
@@ -17,5 +17,20 @@ export function createEventsService({ prisma }) {
     }
   }
 
-  return { createEvent };
+  /** Events that have not started yet, soonest first. */
+  async function listUpcoming() {
+    const events = await prisma.event.findMany({
+      where: { startsAt: { gt: new Date() } },
+      orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+    });
+    return events.map(toEventResponse);
+  }
+
+  async function getEvent(id) {
+    const event = await prisma.event.findUnique({ where: { id } });
+    if (!event) throw new NotFoundError('Event not found');
+    return toEventResponse(event);
+  }
+
+  return { createEvent, listUpcoming, getEvent };
 }

@@ -9,8 +9,14 @@ export function formatIssues(issues) {
 }
 
 /**
- * Validates part of the request against a Zod schema and replaces it with the
- * parsed (trimmed / coerced / stripped-of-unknown-keys) result.
+ * Where parsed results are stored. The body is replaced in place; Express 5 makes
+ * `req.query` read-only, so query and route params get their own properties.
+ */
+const TARGET_KEYS = { body: 'body', query: 'validatedQuery', params: 'validatedParams' };
+
+/**
+ * Validates part of the request against a Zod schema and stores the parsed
+ * (trimmed / coerced / stripped-of-unknown-keys) result for the handler.
  */
 function validate(schema, source) {
   return (req, res, next) => {
@@ -18,12 +24,11 @@ function validate(schema, source) {
     if (!result.success) {
       throw new ValidationError('Validation failed', formatIssues(result.error.issues));
     }
-    // Express 5 makes req.query a getter, so store query results separately.
-    if (source === 'query') req.validatedQuery = result.data;
-    else req[source] = result.data;
+    req[TARGET_KEYS[source]] = result.data;
     next();
   };
 }
 
 export const validateBody = (schema) => validate(schema, 'body');
 export const validateQuery = (schema) => validate(schema, 'query');
+export const validateParams = (schema) => validate(schema, 'params');

@@ -54,3 +54,11 @@ const eventFields = {
 
 /** Body of POST /api/events. */
 export const createEventSchema = z.object(eventFields);
+
+/** Route parameter `:id`, shared by every per-event route. */
+export const eventIdParamsSchema = z.object({
+  id: z.coerce
+    .number({ error: 'Event id must be a number' })
+    .int('Event id must be a whole number')
+    .positive('Event id must be positive'),
+});
