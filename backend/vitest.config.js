@@ -1,9 +1,7 @@
 import { defineConfig } from 'vitest/config';
-
 import { TEST_DATABASE_URL } from './tests/testDatabaseUrl.js';
 
 // Tests run against a real PostgreSQL database (never the dev one).
-
 export default defineConfig({
   test: {
     environment: 'node',
