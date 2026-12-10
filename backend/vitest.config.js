@@ -11,6 +11,7 @@ export default defineConfig({
       NODE_ENV: 'test',
       DATABASE_URL: TEST_DATABASE_URL,
       JWT_SECRET: 'test-secret',
+      BCRYPT_ROUNDS: '4',
     },
     // Test files share one database, so run them one at a time.
     fileParallelism: false,

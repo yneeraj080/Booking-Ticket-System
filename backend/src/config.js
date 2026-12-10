@@ -9,6 +9,8 @@ export const config = {
   port: Number(process.env.PORT ?? 4000),
   jwtSecret: process.env.JWT_SECRET ?? DEV_JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '1d',
+  // Cost factor for password hashing; the test suite lowers it for speed.
+  bcryptRounds: Number(process.env.BCRYPT_ROUNDS ?? 10),
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
 };
 
