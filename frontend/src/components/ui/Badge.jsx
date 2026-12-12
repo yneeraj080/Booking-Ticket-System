@@ -6,7 +6,6 @@ const TONES = {
   error: 'bg-error-container text-on-error-container',
 };
 
-/** Small pill label. Pass `tone` for status colours or `className` for custom (category) colours. */
 export function Badge({ tone = 'neutral', className, children }) {
   return (
     <span

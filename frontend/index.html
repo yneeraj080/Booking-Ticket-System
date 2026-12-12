@@ -7,6 +7,14 @@
     <meta name="theme-color" content="#4F46E5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>StagePass · Event tickets</title>
+    <script>
+      try {
+        var theme = localStorage.getItem('stagepass.theme');
+        if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

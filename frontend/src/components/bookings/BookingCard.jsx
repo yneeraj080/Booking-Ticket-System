@@ -10,10 +10,6 @@ const STATUS = {
   cancelled: { label: 'Cancelled', tone: 'error' },
 };
 
-/**
- * One booking on the My Bookings page. The server's `cancellable` flag decides whether
- * the Cancel action is offered, so the rule is not duplicated in the UI.
- */
 export function BookingCard({ booking, onCancel }) {
   const titleId = useId();
   const { event } = booking;
@@ -32,6 +28,9 @@ export function BookingCard({ booking, onCancel }) {
           <CategoryBadge category={event.category} />
           <Badge tone={status.tone}>{status.label}</Badge>
           <span className="text-label-md text-on-surface-muted">Booked on {formatBookedDate(booking.bookedAt)}</span>
+          {isCancelled && booking.cancelledAt && (
+            <span className="text-label-md text-error">Cancelled on {formatBookedDate(booking.cancelledAt)}</span>
+          )}
         </div>
         <h2 id={titleId} className={`text-title-lg font-semibold ${isCancelled ? 'line-through decoration-1' : ''}`}>
           {event.name}

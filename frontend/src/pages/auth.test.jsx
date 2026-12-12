@@ -98,22 +98,54 @@ describe('RegisterPage', () => {
     await user.click(screen.getByRole('button', { name: 'Create account' }));
   };
 
-  it('creates the account and logs the user straight in', async () => {
-    const api = mockApi({
-      'POST /auth/register': [201, { token: 'fresh', user: userSession.user }],
-      'GET /events': [200, []],
-    });
+  it('creates the account, then sends the user to log in with a success message', async () => {
+    const api = mockApi({ 'POST /auth/register': [201, { token: 'fresh', user: userSession.user }] });
     const { user } = renderApp({ route: '/register' });
 
     await fillForm(user);
 
-    expect(await screen.findByRole('heading', { name: 'Upcoming events' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Your account has been created. Log in to continue.');
+    expect(screen.getByLabelText('Email')).toHaveValue('asha@example.com');
     expect(api.requests[0].body).toEqual({
       name: 'Asha Verma',
       email: 'asha@example.com',
       password: 'S3cure-pass',
     });
-    expect(getSession().token).toBe('fresh');
+    expect(getSession()).toBeNull();
+  });
+
+  it('ticks off each password requirement as it is met', async () => {
+    mockApi({});
+    const { user } = renderApp({ route: '/register' });
+    const checklist = screen.getByRole('list', { name: 'Password requirements' });
+    const met = () =>
+      within(checklist)
+        .getAllByRole('listitem')
+        .filter((item) => item.textContent.endsWith('(done)'))
+        .map((item) => item.textContent.replace('(done)', ''));
+
+    expect(met()).toEqual([]);
+
+    await user.type(screen.getByLabelText('Password'), 'abc');
+    expect(met()).toEqual(['A lowercase letter (a–z)']);
+
+    await user.type(screen.getByLabelText('Password'), 'D1!xyz');
+    expect(within(checklist).getAllByText('(done)')).toHaveLength(5);
+  });
+
+  it('blocks a weak password before calling the API', async () => {
+    const api = mockApi({});
+    const { user } = renderApp({ route: '/register' });
+
+    await user.type(screen.getByLabelText('Full name'), 'Asha Verma');
+    await user.type(screen.getByLabelText('Email'), 'asha@example.com');
+    await user.type(screen.getByLabelText('Password'), 'password1');
+    await user.click(screen.getByRole('button', { name: 'Create account' }));
+
+    expect(screen.getByLabelText('Password')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Password')).toHaveAccessibleDescription(/uppercase letter, a number and a symbol/);
+    expect(api.requests).toHaveLength(0);
   });
 
   it('shows each validation error next to its field', async () => {
@@ -135,7 +167,7 @@ describe('RegisterPage', () => {
     const password = screen.getByLabelText('Password');
     expect(await screen.findByText('Password must be at least 8 characters')).toBeInTheDocument();
     expect(password).toHaveAttribute('aria-invalid', 'true');
-    expect(password).toHaveAccessibleDescription(/at least 8 characters/);
+    expect(password).toHaveAccessibleDescription('Password must be at least 8 characters');
   });
 
   it('shows a conflict (email taken) under the email field', async () => {
@@ -149,7 +181,52 @@ describe('RegisterPage', () => {
   });
 });
 
+describe('AuthLayout', () => {
+  it.each(['/login', '/register'])('lists the StagePass trust points on %s', (route) => {
+    mockApi({});
+    renderApp({ route });
+
+    const points = within(screen.getByRole('list', { name: 'Why StagePass' })).getAllByRole('listitem');
+    expect(points.map((point) => point.textContent)).toEqual([
+      'Verified venues',
+      'Instant passes',
+      'Transparent INR pricing',
+    ]);
+  });
+});
+
+describe('Footer', () => {
+  it('shows the brand line, quick links and currency, with Admin only for admins', async () => {
+    mockApi({ 'GET /events': [200, []] });
+    renderApp({ route: '/', session: userSession });
+
+    const footer = await screen.findByRole('contentinfo');
+    expect(footer).toHaveTextContent('StagePass· Live events across India');
+    expect(within(footer).getByRole('link', { name: 'Events' })).toHaveAttribute('href', '/');
+    expect(within(footer).getByRole('link', { name: 'My Bookings' })).toHaveAttribute('href', '/bookings');
+    expect(within(footer).queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+    expect(within(footer).getByText('INR (₹)')).toBeInTheDocument();
+  });
+
+  it('includes the Admin link for admins', async () => {
+    mockApi({ 'GET /events': [200, []] });
+    renderApp({ route: '/', session: adminSession });
+
+    const footer = await screen.findByRole('contentinfo');
+    expect(within(footer).getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
+  });
+});
+
 describe('Navbar', () => {
+  it('links to the profile page from the user chip', async () => {
+    mockApi({ 'GET /events': [200, []] });
+    const { user } = renderApp({ route: '/', session: userSession });
+
+    await user.click((await screen.findAllByRole('link', { name: 'My profile' }))[0]);
+
+    expect(await screen.findByRole('heading', { name: 'My profile' })).toBeInTheDocument();
+  });
+
   it("shows the user's name and role, without an Admin link for regular users", async () => {
     mockApi({ 'GET /events': [200, []] });
     renderApp({ route: '/', session: userSession });

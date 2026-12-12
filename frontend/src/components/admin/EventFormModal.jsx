@@ -9,7 +9,6 @@ import { Button } from '../ui/Button.jsx';
 import { SelectField, TextAreaField, TextField } from '../ui/Field.jsx';
 import { Modal } from '../ui/Modal.jsx';
 
-/** Form state is all strings, exactly what the inputs hold. */
 function toFormValues(event) {
   return {
     code: event?.code ?? '',
@@ -25,7 +24,6 @@ function toFormValues(event) {
 
 const toNumber = (value) => (value === '' ? undefined : Number(value));
 
-/** Converts form strings into the API's types. Blank required fields are left out so the API names them. */
 function toPayload(values) {
   return {
     code: values.code.trim() || undefined,
@@ -39,19 +37,16 @@ function toPayload(values) {
   };
 }
 
-/** Only the fields whose value differs from the original event (PUT accepts partial updates). */
 function changedFields(original, edited) {
   return Object.fromEntries(Object.entries(edited).filter(([key, value]) => value !== original[key]));
 }
 
-/** Validation details under each field; a duplicate code (409) under the code field. */
 function formErrors(error) {
   const errors = fieldErrors(error);
   if (error?.status === 409) errors.code = error.message;
   return errors;
 }
 
-/** Create a new event (no `event`) or edit an existing one. */
 export function EventFormModal({ event, onClose }) {
   const isEdit = Boolean(event);
   const showToast = useToast();

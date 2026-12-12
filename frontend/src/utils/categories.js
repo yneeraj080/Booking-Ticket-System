@@ -1,4 +1,3 @@
-/** Event categories accepted by the API, in the order shown in menus. */
 export const CATEGORIES = [
   { value: 'concert', label: 'Concert' },
   { value: 'conference', label: 'Conference' },
@@ -9,10 +8,6 @@ export const CATEGORIES = [
   { value: 'other', label: 'Other' },
 ];
 
-/*
- * Full class names are written out (not built from strings) so Tailwind can find them.
- * `strip` is the gradient bar on top of an event card; `badge` is the category pill.
- */
 const STYLES = {
   concert: {
     strip: 'bg-linear-to-r from-cat-concert-from to-cat-concert-to',

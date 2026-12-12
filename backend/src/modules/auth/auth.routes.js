@@ -1,8 +1,6 @@
 import { Router } from 'express';
 import { validateBody } from '../../middleware/validate.js';
 import { loginSchema, registerSchema } from './auth.schemas.js';
-
-/** HTTP layer for /api/auth: validates input, delegates to the service, shapes the response. */
 export function createAuthRouter({ authService }) {
   const router = Router();
 

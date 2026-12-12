@@ -263,7 +263,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </article>
       </section>
+
+      <!-- Discovery Callout Banner -->
+      <section aria-label="Discover more events" class="bg-primary-container/60 rounded-lg border border-primary/20 p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_activity</span>
+          </span>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Looking for your next live show?</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Explore upcoming concerts, comedy nights, and festivals across Mumbai and Goa.</p>
+          </div>
+        </div>
+        <a href="../events/Events.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change" data-design-text-token="label-lg">
+          Browse events
+        </a>
+      </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline-variant py-gutter-lg mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-on-surface-muted">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">StagePass</span>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">· Live events across India</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg text-on-surface-muted">
+          <a href="../events/Events.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">Events</a>
+          <a href="MyBookings.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">My Bookings</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">Admin</a>
+          <span class="font-mono text-mono-code text-on-surface-muted" data-design-text-token="mono-code">INR (₹)</span>
+        </div>
+      </div>
+    </footer>
   </div>
 
 

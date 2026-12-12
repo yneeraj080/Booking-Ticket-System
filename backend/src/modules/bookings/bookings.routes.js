@@ -3,7 +3,6 @@ import { validateBody, validateParams } from '../../middleware/validate.js';
 import { eventIdParamsSchema } from '../events/events.schemas.js';
 import { bookingIdParamsSchema, bookTicketsSchema } from './bookings.schemas.js';
 
-/** Booking routes nested under an event: mounted at /api/events (behind authentication). */
 export function createEventBookingsRouter({ bookingsService }) {
   const router = Router();
 
@@ -24,7 +23,6 @@ export function createEventBookingsRouter({ bookingsService }) {
   return router;
 }
 
-/** The current user's bookings: mounted at /api/bookings (behind authentication). */
 export function createBookingsRouter({ bookingsService }) {
   const router = Router();
 

@@ -1,4 +1,3 @@
-/** Friendly placeholder shown when a list has nothing in it. */
 export function EmptyState({ icon: Icon, title, children, action }) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-outline bg-surface px-6 py-16 text-center">

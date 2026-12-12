@@ -1,15 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { register } from '../api/auth.js';
 import { Alert } from '../components/ui/Alert.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { TextField } from '../components/ui/Field.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
+import { PasswordChecklist } from '../components/ui/PasswordChecklist.jsx';
 import { fieldErrors } from '../utils/errors.js';
+import { isStrongPassword, WEAK_PASSWORD_MESSAGE } from '../utils/password.js';
 import { AuthLayout } from './AuthLayout.jsx';
 
-/** Field errors from a 400, plus "email already registered" (409) shown under the email field. */
 function registrationErrors(error) {
   const errors = fieldErrors(error);
   if (error?.status === 409) errors.email = error.message;
@@ -17,16 +17,23 @@ function registrationErrors(error) {
 }
 
 export default function RegisterPage() {
-  const { signIn } = useAuth();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
-  const mutation = useMutation({ mutationFn: register, onSuccess: signIn });
+  const [submitted, setSubmitted] = useState(false);
+  const mutation = useMutation({
+    mutationFn: register,
+    onSuccess: ({ user }) => navigate('/login', { replace: true, state: { registeredEmail: user.email } }),
+  });
 
   const errors = registrationErrors(mutation.error);
+  if (submitted && !isStrongPassword(form.password)) errors.password = WEAK_PASSWORD_MESSAGE;
   const hasFieldErrors = Object.keys(errors).length > 0;
   const update = (field) => (event) => setForm((current) => ({ ...current, [field]: event.target.value }));
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    setSubmitted(true);
+    if (!isStrongPassword(form.password)) return;
     mutation.mutate(form);
   };
 
@@ -50,15 +57,17 @@ export default function RegisterPage() {
           onChange={update('email')}
           error={errors.email}
         />
-        <TextField
-          label="Password"
-          type="password"
-          autoComplete="new-password"
-          hint="At least 8 characters"
-          value={form.password}
-          onChange={update('password')}
-          error={errors.password}
-        />
+        <div className="flex flex-col gap-2">
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            value={form.password}
+            onChange={update('password')}
+            error={errors.password}
+          />
+          <PasswordChecklist password={form.password} />
+        </div>
         <Button type="submit" loading={mutation.isPending} className="mt-2 w-full">
           Create account
         </Button>

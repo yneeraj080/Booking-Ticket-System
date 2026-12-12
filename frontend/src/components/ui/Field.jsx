@@ -5,10 +5,6 @@ export const inputClass =
   'placeholder:text-on-surface-muted transition-colors focus:border-primary focus:outline-none ' +
   'focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-error aria-[invalid=true]:focus:ring-error/20';
 
-/**
- * Label + control + hint/error, wired up for screen readers: the control gets
- * aria-invalid and aria-describedby pointing at whichever message is shown.
- */
 function FieldShell({ label, hint, error, className = '', children }) {
   const id = useId();
   const messageId = `${id}-message`;

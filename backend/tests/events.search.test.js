@@ -8,14 +8,11 @@ import { daysFromNow, insertEvent } from './helpers/events.js';
 const app = createApp();
 let auth;
 
-/** Calls the search endpoint and returns the response. */
 const search = (query) =>
   request(app).get('/api/events/search').query(query).set('Authorization', auth);
 
-/** Names of the events in a search response, in order. */
 const names = (res) => res.body.map((event) => event.name);
 
-// The catalogue is read-only in this file, so it is created once.
 beforeAll(async () => {
   await resetDatabase();
   ({ auth } = await createUser());

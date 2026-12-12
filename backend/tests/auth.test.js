@@ -24,6 +24,8 @@ describe('POST /api/auth/register', () => {
       id: expect.any(Number),
       name: 'Asha Verma',
       email: 'asha@example.com',
+      phone: null,
+      avatarUrl: null,
       role: 'USER',
     });
     expect(res.body.user).not.toHaveProperty('passwordHash');
@@ -74,7 +76,11 @@ describe('POST /api/auth/register', () => {
     ['name is missing', { ...validUser, name: undefined }],
     ['name is blank', { ...validUser, name: '   ' }],
     ['email is invalid', { ...validUser, email: 'not-an-email' }],
-    ['password is shorter than 8 characters', { ...validUser, password: 'short' }],
+    ['password is shorter than 8 characters', { ...validUser, password: 'S3c-ure' }],
+    ['password has no lowercase letter', { ...validUser, password: 'S3CURE-PASS' }],
+    ['password has no uppercase letter', { ...validUser, password: 's3cure-pass' }],
+    ['password has no number', { ...validUser, password: 'Secure-pass' }],
+    ['password has no symbol', { ...validUser, password: 'S3curepass' }],
   ])('rejects the request with 400 when %s', async (_case, body) => {
     const res = await request(app).post('/api/auth/register').send(body);
 

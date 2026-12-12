@@ -1,11 +1,9 @@
 const HOUR_MS = 60 * 60 * 1000;
 
-/** ISO timestamp `hours` from now (negative for the past). */
 export const hoursFromNow = (hours) => new Date(Date.now() + hours * HOUR_MS).toISOString();
 
 let nextId = 100;
 
-/** An event as GET /api/events returns it; override any field. */
 export function buildEvent(overrides = {}) {
   nextId += 1;
   return {
@@ -24,7 +22,6 @@ export function buildEvent(overrides = {}) {
   };
 }
 
-/** A booking as GET /api/bookings/me returns it; override any field. */
 export function buildBooking(overrides = {}) {
   nextId += 1;
   const event = overrides.event ?? buildEvent();

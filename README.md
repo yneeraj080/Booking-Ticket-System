@@ -11,7 +11,7 @@ Users browse and search upcoming events, book tickets and cancel their own booki
 | Testing  | Vitest + Supertest against a real PostgreSQL test database; Vitest + Testing Library (jsdom)  |
 | Tooling  | Docker Compose (PostgreSQL), npm workspaces                                                  |
 
-**Status:** 204 automated tests pass (116 backend, 88 frontend). Line coverage is 98.6% on the backend and 97.4% on the frontend. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+**Status:** 262 automated tests pass (142 backend, 120 frontend). Line coverage is 98.0% on the backend and 94.8% on the frontend. See [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
@@ -35,16 +35,20 @@ Users browse and search upcoming events, book tickets and cancel their own booki
 ### Users
 
 - Register and log in. A JWT is stored in the browser and expired sessions are handled gracefully.
+- Passwords need at least 8 characters with a lowercase and an uppercase letter, a number and a symbol. A live checklist under the password field ticks off each rule. After signing up, users go to the login page with their email filled in.
+- A profile page (click your name in the navbar) to upload or remove a profile photo, edit name, email and phone, and change the password. Photos are cropped and resized in the browser before upload, and open in a larger view when clicked.
+- A light/dark theme toggle in the navbar and on the login and register pages. The choice is remembered, and the system setting is used until one is made.
 - Browse upcoming events on a responsive card grid. Category, date, venue, price and seats left are shown on each card, with a "Few left" badge at 10 seats or fewer.
 - Search by name and filter by venue, category, date range and price range.
+  - Filters sit in a sidebar on desktop and in a popup behind a "Filters" button on smaller screens.
   - Filters are debounced and kept in the URL, so a filtered view can be bookmarked or shared.
 - Book tickets in a modal with a quantity stepper and a live total.
   - The Book button is disabled, with a clear label, when the event is sold out or has started.
-- View "My Bookings", then cancel a booking after a confirmation dialog. The seats return to the event immediately.
+- View "My Bookings" in Upcoming, Past and Cancelled tabs, then cancel a booking after a confirmation dialog. The seats return to the event immediately and the booking moves to Cancelled, with the date it was cancelled.
 
 ### Admins
 
-- A dashboard with summary stats (upcoming events, sold out, few left, total seats available) and an event table.
+- A dashboard with summary stats (upcoming events, sold out, few left, total seats available) and an event table with a seats-open summary.
 - Create, edit and delete events. Edits send only the fields that changed.
 - Add seats to an event inline.
 
@@ -175,6 +179,8 @@ Errors share one shape:
 | POST   | `/events/:id/add-seats`        | Admin  | 200     | Body `{ "seats": n }`, n ≥ 1. 400, 403, 404                            |
 | POST   | `/events/:id/book`             | User   | 201     | Body `{ "tickets": n }`. 400, 404, 409 sold out / not enough seats / started |
 | GET    | `/bookings/me`                 | User   | 200     | The caller's bookings, newest first                                    |
+| PATCH  | `/users/me`                    | User   | 200     | Any of `name`, `email`, `phone`, `avatarUrl` (base64 image data URL, or `null` to remove). 400, 409 email taken |
+| PUT    | `/users/me/password`           | User   | 204     | Body `{ "currentPassword", "newPassword" }`. 400 wrong current password or weak new one |
 | POST   | `/bookings/:id/cancel`         | Owner  | 200     | 403 not your booking, 404, 409 already cancelled / event started       |
 
 Login and register return `{ user, token }`.

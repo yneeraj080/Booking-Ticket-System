@@ -1,6 +1,5 @@
 import { Ticket } from 'lucide-react';
 
-/** StagePass wordmark: ticket glyph in an indigo tile. */
 export function Logo({ inverted = false }) {
   return (
     <span className="inline-flex items-center gap-2">

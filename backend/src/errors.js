@@ -1,7 +1,3 @@
-/**
- * Domain errors. Services throw these; the error-handling middleware turns them
- * into HTTP responses, so business logic never deals with status codes directly.
- */
 export class AppError extends Error {
   constructor(message, statusCode = 500, details) {
     super(message);

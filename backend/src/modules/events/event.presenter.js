@@ -1,4 +1,3 @@
-/** Shapes a database event for API responses (Decimal price -> number, dates -> ISO strings). */
 export function toEventResponse(event) {
   return {
     id: event.id,

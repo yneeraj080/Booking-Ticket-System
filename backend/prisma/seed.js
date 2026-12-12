@@ -1,16 +1,9 @@
-/**
- * Seeds the development database with an admin, a demo user and sample events.
- * Safe to run repeatedly: existing users and event codes are left untouched.
- *
- *   npm run db:seed --workspace backend
- */
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** A date `days` from now at the given local hour, so events look realistic. */
 function daysFromNow(days, hour = 19) {
   const date = new Date(Date.now() + days * DAY_MS);
   date.setHours(hour, 0, 0, 0);

@@ -1,7 +1,3 @@
-/**
- * Runs the backend and frontend test suites with coverage and writes the results
- * to docs/TEST_REPORT.md.   Usage: npm run test:report   (Postgres must be running)
- */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const stripAnsi = (text) => text.replace(/\x1b\[[0-9;]*m/g, '');
 
-// Keep machine-specific absolute paths (and the user name inside them) out of the committed report.
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rootPatterns = [root, root.replaceAll('\\', '/')].map((path) => new RegExp(escapeRegExp(path), 'gi'));
 const relativisePaths = (text) => rootPatterns.reduce((out, pattern) => out.replace(pattern, '.'), text);

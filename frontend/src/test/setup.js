@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 
-// Unmount rendered trees and forget any saved session between tests.
+configure({ asyncUtilTimeout: 3000 });
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

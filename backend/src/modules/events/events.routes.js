@@ -9,7 +9,6 @@ import {
   updateEventSchema,
 } from './events.schemas.js';
 
-/** HTTP layer for /api/events. Mounted behind authentication, so req.user is always set. */
 export function createEventsRouter({ eventsService }) {
   const router = Router();
   const adminOnly = requireRole('ADMIN');
@@ -19,7 +18,6 @@ export function createEventsRouter({ eventsService }) {
     res.json(await eventsService.listUpcoming());
   });
 
-  // Declared before `/:id` so "search" is not mistaken for an event id.
   router.get('/search', validateQuery(searchEventsQuerySchema), async (req, res) => {
     res.json(await eventsService.searchUpcoming(req.validatedQuery));
   });

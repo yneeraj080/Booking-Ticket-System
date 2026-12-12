@@ -8,14 +8,12 @@ import { CategoryBadge } from './CategoryBadge.jsx';
 
 const FEW_SEATS = 10;
 
-/** Why an event cannot be booked right now, or null if it can. */
 function unavailableReason(event, now) {
   if (isEventStarted(event, now)) return 'Event started';
   if (event.seatsAvailable === 0) return 'Sold out';
   return null;
 }
 
-/** One event in the catalogue grid, with a Book button that is disabled when booking is impossible. */
 export function EventCard({ event, onBook, now = new Date() }) {
   const titleId = useId();
   const blockedBy = unavailableReason(event, now);
@@ -78,7 +76,6 @@ export function EventCard({ event, onBook, now = new Date() }) {
   );
 }
 
-/** Grey placeholder with the same shape as an EventCard. */
 export function EventCardSkeleton() {
   return (
     <div className="flex h-80 animate-pulse flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface">

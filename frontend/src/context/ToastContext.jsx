@@ -9,7 +9,6 @@ const TONES = {
   error: { icon: CircleAlert, className: 'text-error' },
 };
 
-/** Small, auto-dismissing notifications in the bottom-right corner, announced to screen readers. */
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
 
@@ -57,7 +56,6 @@ export function ToastProvider({ children }) {
   );
 }
 
-/** Returns `showToast(message, { tone: 'success' | 'error' })`. */
 export function useToast() {
   const context = useContext(ToastContext);
   if (!context) throw new Error('useToast must be used inside <ToastProvider>');

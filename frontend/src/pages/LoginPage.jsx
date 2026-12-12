@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { login } from '../api/auth.js';
 import { Alert } from '../components/ui/Alert.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -11,8 +11,8 @@ import { AuthLayout } from './AuthLayout.jsx';
 
 export default function LoginPage() {
   const { signIn, sessionExpired } = useAuth();
-  const [form, setForm] = useState({ email: '', password: '' });
-  // On success the GuestOnly guard redirects to where the user was heading.
+  const registeredEmail = useLocation().state?.registeredEmail;
+  const [form, setForm] = useState({ email: registeredEmail ?? '', password: '' });
   const mutation = useMutation({ mutationFn: login, onSuccess: signIn });
 
   const errors = fieldErrors(mutation.error);
@@ -26,7 +26,10 @@ export default function LoginPage() {
 
   return (
     <AuthLayout title="Welcome back" subtitle="Log in to manage your bookings and reserve seats.">
-      {sessionExpired && !mutation.error && (
+      {registeredEmail && !mutation.error && (
+        <Alert tone="success">Your account has been created. Log in to continue.</Alert>
+      )}
+      {sessionExpired && !registeredEmail && !mutation.error && (
         <Alert tone="info">Your session has expired. Please log in again.</Alert>
       )}
       {mutation.error && !hasFieldErrors && <Alert>{mutation.error.message}</Alert>}

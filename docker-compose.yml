@@ -1,5 +1,3 @@
-# Local PostgreSQL for development and tests.
-# Creates two databases: `ticketing` (dev) and `ticketing_test` (used by the test suite).
 services:
   db:
     image: postgres:17-alpine

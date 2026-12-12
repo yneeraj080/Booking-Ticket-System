@@ -390,8 +390,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </tr>
           </tbody>
         </table>
+        <div class="px-gutter-md py-3 border-t border-outline-variant bg-surface-background flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">Showing 6 of 6 events · 1,505 seats open across 5 active listings</span>
+          <span class="font-mono text-mono-code text-on-surface-muted" data-design-text-token="mono-code">Currency: INR (₹)</span>
+        </div>
       </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline-variant py-gutter-lg mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-on-surface-muted">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">StagePass</span>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">· Live events across India</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg text-on-surface-muted">
+          <a href="../events/Events.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">Events</a>
+          <a href="../my-bookings/MyBookings.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">My Bookings</a>
+          <a href="AdminDashboard.html" class="font-label text-label-md hover:text-on-surface" data-design-text-token="label-md">Admin</a>
+          <span class="font-mono text-mono-code text-on-surface-muted" data-design-text-token="mono-code">INR (₹)</span>
+        </div>
+      </div>
+    </footer>
   </div>
 
 

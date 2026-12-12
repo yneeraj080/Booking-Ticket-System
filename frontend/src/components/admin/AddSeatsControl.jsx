@@ -4,7 +4,6 @@ import { useAddSeats } from '../../hooks/useEvents.js';
 import { pluralize } from '../../utils/format.js';
 import { Button } from '../ui/Button.jsx';
 
-/** Inline "[ n ] Add" control in an admin table row. */
 export function AddSeatsControl({ event }) {
   const [seats, setSeats] = useState('');
   const addSeats = useAddSeats();

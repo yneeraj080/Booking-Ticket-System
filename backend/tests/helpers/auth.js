@@ -4,10 +4,6 @@ import { prisma } from './db.js';
 
 let userCounter = 0;
 
-/**
- * Inserts a user straight into the database and returns it with a valid token.
- * Admins cannot self-register, so this is how tests obtain an admin.
- */
 export async function createUser({ role = 'USER', name, email, password = 'Password123' } = {}) {
   userCounter += 1;
   const user = await prisma.user.create({

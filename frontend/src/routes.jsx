@@ -6,9 +6,9 @@ import EventsPage from './pages/EventsPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import MyBookingsPage from './pages/MyBookingsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 
-/** Every page of the app and who may see it. */
 export function AppRoutes() {
   return (
     <Routes>
@@ -21,6 +21,7 @@ export function AppRoutes() {
         <Route element={<Layout />}>
           <Route index element={<EventsPage />} />
           <Route path="bookings" element={<MyBookingsPage />} />
+          <Route path="profile" element={<ProfilePage />} />
           <Route element={<RequireAdmin />}>
             <Route path="admin" element={<AdminPage />} />
           </Route>

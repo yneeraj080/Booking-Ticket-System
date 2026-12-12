@@ -1,13 +1,9 @@
 import { apiRequest } from './client.js';
 
-/** Converts a YYYY-MM-DD date picked by the user to an ISO instant in their own timezone. */
 const startOfLocalDay = (date) => new Date(`${date}T00:00:00`).toISOString();
 const endOfLocalDay = (date) => new Date(`${date}T23:59:59.999`).toISOString();
 
-/**
- * Turns the filter form's values into the /events/search query: trims text, drops
- * blanks, and makes the date range cover whole days in the user's timezone.
- */
+
 export function toSearchQuery(filters) {
   const query = {};
   for (const [key, raw] of Object.entries(filters)) {

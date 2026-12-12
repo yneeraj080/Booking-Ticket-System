@@ -1,8 +1,3 @@
-/**
- * Shapes a booking (loaded with its event) for API responses.
- * `cancellable` tells clients whether the Cancel action is currently allowed,
- * so the rule lives in one place instead of being re-implemented in the UI.
- */
 export function toBookingResponse(booking, now = new Date()) {
   const { event } = booking;
   return {

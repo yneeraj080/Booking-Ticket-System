@@ -11,7 +11,6 @@ export const CATEGORIES = [
   'other',
 ];
 
-/** Avoids floating-point surprises: 10.1 * 100 is 1009.9999999999999. */
 const hasAtMostTwoDecimals = (value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-9;
 
 const requiredText = (label, max) =>
@@ -21,7 +20,6 @@ const requiredText = (label, max) =>
     .min(1, `${label} is required`)
     .max(max, `${label} must be at most ${max} characters`);
 
-/** Field rules shared by create and update. */
 const eventFields = {
   code: z
     .string({ error: 'Event code is required' })
@@ -53,10 +51,8 @@ const eventFields = {
     .max(1_000_000, 'Seats available is too large'),
 };
 
-/** Body of POST /api/events. */
 export const createEventSchema = z.object(eventFields);
 
-/** Body of PUT /api/events/:id: any subset of the event fields, but at least one. */
 export const updateEventSchema = z
   .object(eventFields)
   .partial()
@@ -66,7 +62,6 @@ export const updateEventSchema = z
 
 const WHOLE_SEATS = 'Number of seats must be a whole number';
 
-/** Body of POST /api/events/:id/add-seats. */
 export const addSeatsSchema = z.object({
   seats: z
     .number({ error: WHOLE_SEATS })
@@ -75,17 +70,11 @@ export const addSeatsSchema = z.object({
     .max(1_000_000, 'Number of seats is too large'),
 });
 
-/** Treats `?field=` (empty string) the same as the field being absent. */
 const optionalQueryParam = (schema) =>
   z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
-/**
- * Accepts `YYYY-MM-DD` or a full ISO date-time. A bare date expands to the
- * start of that day (UTC) for `dateFrom` and the end of that day for `dateTo`,
- * so date ranges are inclusive.
- */
 const queryDate = (field, { endOfDay }) =>
   z
     .union([z.iso.date(), z.iso.datetime({ offset: true })], {
@@ -102,7 +91,6 @@ const queryPrice = (field) =>
     .number({ error: `${field} must be a number` })
     .min(0, `${field} cannot be negative`);
 
-/** Query string of GET /api/events/search. Every filter is optional and they combine with AND. */
 export const searchEventsQuerySchema = z
   .object({
     name: optionalQueryParam(z.string().trim().max(200)),
@@ -126,5 +114,4 @@ export const searchEventsQuerySchema = z
     }
   });
 
-/** Route parameter `:id`, shared by every per-event route. */
 export const eventIdParamsSchema = idParamsSchema('Event');

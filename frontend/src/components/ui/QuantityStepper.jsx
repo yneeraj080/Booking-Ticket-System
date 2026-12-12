@@ -3,10 +3,6 @@ import { useEffect, useState } from 'react';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-/**
- * − [n] + control for a whole number between `min` and `max`.
- * Typing is allowed; out-of-range or empty input snaps back into range on blur.
- */
 export function QuantityStepper({ value, min = 1, max, onChange, label, id }) {
   const [text, setText] = useState(String(value));
 
@@ -21,7 +17,6 @@ export function QuantityStepper({ value, min = 1, max, onChange, label, id }) {
   const handleTyping = (event) => {
     setText(event.target.value);
     const typed = Number(event.target.value);
-    // Update the total live while the typed number is valid; otherwise wait for blur.
     if (Number.isInteger(typed) && typed >= min && typed <= max) onChange(typed);
   };
 

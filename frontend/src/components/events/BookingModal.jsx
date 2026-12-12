@@ -8,7 +8,6 @@ import { Button } from '../ui/Button.jsx';
 import { Modal } from '../ui/Modal.jsx';
 import { QuantityStepper } from '../ui/QuantityStepper.jsx';
 
-/** Choose how many tickets to book for `event`, see the total, and confirm. */
 export function BookingModal({ event, onClose }) {
   const stepperId = useId();
   const showToast = useToast();
@@ -17,7 +16,7 @@ export function BookingModal({ event, onClose }) {
 
   const changeTickets = (count) => {
     setTickets(count);
-    booking.reset(); // An old error no longer applies to the new quantity.
+    booking.reset();
   };
 
   const confirm = () =>

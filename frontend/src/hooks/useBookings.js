@@ -5,7 +5,6 @@ import { EVENTS_KEY } from './useEvents.js';
 
 export const MY_BOOKINGS_KEY = ['bookings', 'me'];
 
-/** Seat counts and the user's bookings both change when a booking is made or cancelled. */
 function useRefreshAfterBookingChange() {
   const queryClient = useQueryClient();
   return () => {
@@ -18,7 +17,6 @@ export function useMyBookingsQuery() {
   return useQuery({ queryKey: MY_BOOKINGS_KEY, queryFn: listMyBookings });
 }
 
-/** Refreshes on failure too: a "not enough seats" error means our seat counts are stale. */
 export function useBookTickets() {
   const refresh = useRefreshAfterBookingChange();
   return useMutation({

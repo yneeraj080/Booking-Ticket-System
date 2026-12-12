@@ -16,14 +16,10 @@ export const adminSession = {
   user: { id: 1, name: 'Aarav Mehta', email: 'admin@example.com', role: 'ADMIN' },
 };
 
-/**
- * Renders the whole app (providers + routes) at `route`, optionally logged in.
- * Pair with mockApi() so pages talk to a fake backend.
- */
 export function renderApp({ route = '/', session } = {}) {
   if (session) saveSession(session);
   const queryClient = createQueryClient({ retry: false });
-  const user = userEvent.setup();
+  const user = userEvent.setup({ delay: null });
 
   const utils = render(
     <AppProviders queryClient={queryClient}>

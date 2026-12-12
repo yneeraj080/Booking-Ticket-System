@@ -133,7 +133,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Left vibrant illustration & gradient panel -->
     <aside class="relative hidden lg:flex flex-col justify-between p-gutter-xl overflow-hidden bg-primary">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCE9Zfr0c2n8YdOsUTo0pnhezmLVCGCrVqv4CYnFpBdmvoKRwag2o7gs9y-JYOf6OzwuNj_EzqZzSGrmmgo5qIvYy8fIGwLPYAgUYj5T6WGj1-0Be2CWdYbYEaE_KuE6WC36x4Rx7wGS8cSkd9mW1R03qtzQKnuaw2h6kXjJypv1EchkOEt4Qlp6JPwsZE4oxAEpw2dX8ZCi9LA7T3NzmF46JEJacw2-RmkVdhXtnd7HNTBEkSQ58nkbeuPu8KmPg" alt="Vibrant live concert stage with spotlights and floating event tickets" class="absolute inset-0 w-full h-full object-cover">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBagZKZgNSAcui8QO3UD72pQHszxrRaNHNOG7ht2NGs7lNXOpLjNW94ocVCZ-Yw7qUl5UdLuFSubmJ1PdqTXrepwzmbqp1T3YbkdS06Iwrr_DS2B3fa1e-WiiPFNK2j-6aHYRdaaRBOeamQwvIU_6FwBn3saeiAsVi3Q3s3Tr5TrghX8RYJWAvffaYXBtZdjgb3uNufCamxheNo674M1jaj1dXnOFKDO8gLTtbcgJAiWEhp29hltO-MjPOlP0lrbg" alt="Vibrant live concert stage with spotlights and floating event tickets" class="absolute inset-0 w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/40 to-primary/50" aria-hidden="true"></div>
 
       <div class="relative z-10 flex items-center gap-gutter-sm">
@@ -154,7 +154,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </aside>
 
     <!-- Right register card -->
-    <main class="flex flex-col items-center justify-center p-gutter-lg sm:p-gutter-xl bg-surface-background">
+    <main class="flex flex-col items-center justify-center p-gutter-lg sm:p-gutter-xl bg-surface-background" style="background-image: radial-gradient(#C9C5CB 1px, transparent 1px); background-size: 24px 24px;">
       <div class="w-full max-w-md bg-surface rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
           <div class="flex items-center gap-gutter-sm lg:hidden mb-gutter-sm">
@@ -198,6 +198,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           Already have an account?
           <a href="../login/Login.html" class="font-label text-label-lg text-primary hover:text-primary-hover underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Log in</a>
         </p>
+      </div>
+
+      <div class="mt-gutter-lg flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-xs text-on-surface-muted">
+        <span class="inline-flex items-center gap-1.5 font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">verified</span>
+          Verified venues
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">bolt</span>
+          Instant passes
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">currency_rupee</span>
+          Transparent INR pricing
+        </span>
       </div>
     </main>
   </div>

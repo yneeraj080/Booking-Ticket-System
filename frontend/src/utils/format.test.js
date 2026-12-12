@@ -9,8 +9,6 @@ import {
   toDateTimeLocalValue,
 } from './format.js';
 
-// Tests run in Asia/Kolkata (UTC+5:30), see vite.config.js.
-
 describe('formatPrice', () => {
   it.each([
     [799, '₹799'],

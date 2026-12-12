@@ -10,16 +10,14 @@ import { createBookingsRouter, createEventBookingsRouter } from './modules/booki
 import { createBookingsService } from './modules/bookings/bookings.service.js';
 import { createEventsRouter } from './modules/events/events.routes.js';
 import { createEventsService } from './modules/events/events.service.js';
+import { createUsersRouter } from './modules/users/users.routes.js';
+import { createUsersService } from './modules/users/users.service.js';
 
-/**
- * Builds the Express application.
- * Dependencies are injected so tests can supply their own (e.g. a client bound to the test DB).
- */
 export function createApp({ prisma = defaultPrisma } = {}) {
   const app = express();
 
   app.use(cors({ origin: config.corsOrigin }));
-  app.use(express.json());
+  app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -27,6 +25,7 @@ export function createApp({ prisma = defaultPrisma } = {}) {
   const authService = createAuthService({ prisma });
   const eventsService = createEventsService({ prisma });
   const bookingsService = createBookingsService({ prisma });
+  const usersService = createUsersService({ prisma });
 
   app.use('/api/auth', createAuthRouter({ authService }));
   app.use(
@@ -36,6 +35,7 @@ export function createApp({ prisma = defaultPrisma } = {}) {
     createEventBookingsRouter({ bookingsService }),
   );
   app.use('/api/bookings', authenticate, createBookingsRouter({ bookingsService }));
+  app.use('/api/users', authenticate, createUsersRouter({ usersService }));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

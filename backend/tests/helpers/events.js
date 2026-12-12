@@ -2,7 +2,6 @@ import { prisma } from './db.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** A date `days` from now (negative for the past). */
 export const daysFromNow = (days) => new Date(Date.now() + days * DAY_MS);
 
 let codeCounter = 0;
@@ -11,7 +10,6 @@ const nextCode = () => {
   return `EVT-${String(codeCounter).padStart(4, '0')}`;
 };
 
-/** A valid request body for POST /api/events; override any field per test. */
 export function buildEventPayload(overrides = {}) {
   return {
     code: nextCode(),
@@ -26,10 +24,6 @@ export function buildEventPayload(overrides = {}) {
   };
 }
 
-/**
- * Inserts an event directly, bypassing API validation. Needed for states the
- * API would refuse to create, such as an event that has already started.
- */
 export function insertEvent(overrides = {}) {
   const { startsAt, ...rest } = buildEventPayload(overrides);
   return prisma.event.create({

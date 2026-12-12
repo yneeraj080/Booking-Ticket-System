@@ -15,7 +15,6 @@ const t20 = buildEvent({
   seatsAvailable: 5,
 });
 
-/** Opens the events page and the booking modal for the T20 final. */
 async function openBookingModal(routes = {}) {
   const api = mockApi({ 'GET /events': [200, [t20]], ...routes });
   const { user } = renderApp({ route: '/', session: userSession });
@@ -86,7 +85,6 @@ describe('BookingModal', () => {
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('Only 3 seats are available');
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    // Seats changed under us, so the list is refreshed.
     await waitFor(() => expect(api.requests.filter((r) => r.path === '/events')).toHaveLength(2));
   });
 

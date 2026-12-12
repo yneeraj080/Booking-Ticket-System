@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { ConflictError, ValidationError } from '../../src/errors.js';
 import { errorHandler } from '../../src/middleware/errorHandler.js';
 
-/** Minimal stand-in for an Express response that records what was sent. */
 function fakeResponse() {
   const res = {};
   res.status = vi.fn(() => res);

@@ -39,6 +39,8 @@ describe('AdminPage overview', () => {
     expect(screen.getByText('Sold out').nextElementSibling).toHaveTextContent('1');
     expect(screen.getByText('Few left').nextElementSibling).toHaveTextContent('1');
     expect(screen.getByText('Seats available').nextElementSibling).toHaveTextContent('125');
+    expect(screen.getByText('Showing 3 of 3 events · 125 seats open across 2 active listings')).toBeInTheDocument();
+    expect(screen.getByText('Currency: INR (₹)')).toBeInTheDocument();
 
     const rockRow = row('Indie Rock Night');
     expect(within(rockRow).getByText('ROCK-NIGHT')).toBeInTheDocument();
@@ -62,7 +64,6 @@ describe('creating an event', () => {
     await user.type(within(dialog).getByLabelText('Name'), 'Jazz by the Bay');
     await user.type(within(dialog).getByLabelText('Venue'), 'NCPA, Mumbai');
     await user.selectOptions(within(dialog).getByLabelText('Category'), 'concert');
-    // user-event cannot type into datetime-local inputs, so set it the way the picker does.
     fireEvent.change(within(dialog).getByLabelText('Date & time'), { target: { value: '2027-02-20T19:30' } });
     await user.type(within(dialog).getByLabelText('Ticket price (₹)'), '1200');
     await user.type(within(dialog).getByLabelText('Seats available'), '250');

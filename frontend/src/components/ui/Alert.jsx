@@ -1,11 +1,15 @@
-import { CircleAlert, Info } from 'lucide-react';
+import { CircleAlert, CircleCheck, Info } from 'lucide-react';
 
 const TONES = {
   error: { icon: CircleAlert, role: 'alert', className: 'border-error/30 bg-error-container text-on-error-container' },
+  success: {
+    icon: CircleCheck,
+    role: 'status',
+    className: 'border-success/30 bg-success-container text-on-success-container',
+  },
   info: { icon: Info, role: 'status', className: 'border-primary/20 bg-primary-container text-on-primary-container' },
 };
 
-/** Inline message banner. Errors use role="alert" so they are announced immediately. */
 export function Alert({ tone = 'error', children, className = '' }) {
   const { icon: Icon, role, className: toneClass } = TONES[tone];
   return (

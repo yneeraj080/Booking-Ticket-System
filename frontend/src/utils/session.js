@@ -1,4 +1,3 @@
-/** Persists the logged-in session ({ token, user }) across page reloads. */
 const STORAGE_KEY = 'stagepass.session';
 
 export function getSession() {
@@ -6,7 +5,7 @@ export function getSession() {
     const session = JSON.parse(localStorage.getItem(STORAGE_KEY));
     return session?.token && session?.user ? session : null;
   } catch {
-    return null; // Corrupt value: behave as logged out.
+    return null;
   }
 }
 

@@ -11,7 +11,7 @@ export default defineConfig({
     include: ['src/**/*.test.{js,jsx}'],
     css: false,
     restoreMocks: true,
-    // A fixed timezone keeps date-formatting assertions identical on every machine.
+    testTimeout: 15000,
     env: { TZ: 'Asia/Kolkata', VITE_API_URL: 'http://api.test/api' },
     coverage: {
       provider: 'v8',

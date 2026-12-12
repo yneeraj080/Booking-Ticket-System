@@ -5,7 +5,6 @@ import { createPortal } from 'react-dom';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** Keeps Tab / Shift+Tab cycling inside the dialog. */
 function trapFocus(event, container) {
   const focusable = [...container.querySelectorAll(FOCUSABLE)];
   if (focusable.length === 0) return;
@@ -22,11 +21,6 @@ function trapFocus(event, container) {
 
 const SIZES = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl' };
 
-/**
- * Accessible modal dialog: rendered in a portal over a dimmed backdrop, focus moves
- * inside and is trapped there, Escape or a backdrop click closes it, and focus returns
- * to whatever opened it. Render it conditionally; mounting opens it.
- */
 export function Modal({ title, description, onClose, footer, size = 'md', role = 'dialog', children }) {
   const titleId = useId();
   const descriptionId = useId();
@@ -45,7 +39,7 @@ export function Modal({ title, description, onClose, footer, size = 'md', role =
     };
     document.addEventListener('keydown', handleKeyDown);
     const { overflow } = document.body.style;
-    document.body.style.overflow = 'hidden'; // No background scrolling while open.
+    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
@@ -56,7 +50,7 @@ export function Modal({ title, description, onClose, footer, size = 'md', role =
 
   return createPortal(
     <div
-      className="fixed inset-0 z-40 flex items-end justify-center bg-on-surface/45 p-0 animate-backdrop-enter sm:items-center sm:p-4"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-scrim/50 p-0 animate-backdrop-enter sm:items-center sm:p-4"
       onMouseDown={(event) => event.target === event.currentTarget && onClose()}
     >
       <div

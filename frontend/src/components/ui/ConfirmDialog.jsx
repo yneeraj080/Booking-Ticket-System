@@ -2,10 +2,6 @@ import { Alert } from './Alert.jsx';
 import { Button } from './Button.jsx';
 import { Modal } from './Modal.jsx';
 
-/**
- * "Are you sure?" dialog for destructive actions. Uses role="alertdialog" so screen
- * readers announce it as needing a decision. Shows `error` if the action failed.
- */
 export function ConfirmDialog({
   title,
   children,

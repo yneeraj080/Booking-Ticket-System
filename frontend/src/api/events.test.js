@@ -14,7 +14,6 @@ describe('toSearchQuery', () => {
   });
 
   it("turns a date range into the start and end of those days in the user's timezone", () => {
-    // Asia/Kolkata is UTC+5:30.
     expect(toSearchQuery({ dateFrom: '2026-12-14', dateTo: '2026-12-20' })).toEqual({
       dateFrom: '2026-12-13T18:30:00.000Z',
       dateTo: '2026-12-20T18:29:59.999Z',

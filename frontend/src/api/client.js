@@ -1,8 +1,6 @@
 import { getSession } from '../utils/session.js';
 
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
-
-/** Error thrown for every failed request. `details` holds per-field validation messages. */
 export class ApiError extends Error {
   constructor(status, message, details = []) {
     super(message);
@@ -13,8 +11,6 @@ export class ApiError extends Error {
 }
 
 let onUnauthorized = null;
-
-/** Registers what happens when a logged-in request is rejected with 401 (e.g. expired token). */
 export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
@@ -32,15 +28,10 @@ async function readErrorBody(response) {
     const { error } = await response.json();
     if (error?.message) return error;
   } catch {
-    // Not JSON (e.g. a proxy error page): fall through to the generic message.
   }
   return { message: `Something went wrong (${response.status}). Please try again.` };
 }
 
-/**
- * Sends a request to the StagePass API and returns the parsed JSON body.
- * Throws ApiError on any non-2xx response or network failure.
- */
 export async function apiRequest(path, { method = 'GET', body, query } = {}) {
   const session = getSession();
   const headers = { Accept: 'application/json' };
@@ -62,8 +53,6 @@ export async function apiRequest(path, { method = 'GET', body, query } = {}) {
   if (response.ok) return response.json();
 
   const { message, details } = await readErrorBody(response);
-  // Only a request that carried a token can mean "your session expired";
-  // a 401 from the login form just means wrong credentials.
   if (response.status === 401 && session) onUnauthorized?.();
   throw new ApiError(response.status, message, details);
 }

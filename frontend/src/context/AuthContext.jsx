@@ -5,7 +5,6 @@ import { clearSession, getSession, saveSession } from '../utils/session.js';
 
 const AuthContext = createContext(null);
 
-/** Holds the logged-in user and exposes sign-in / sign-out to the whole app. */
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
   const [session, setSession] = useState(getSession);
@@ -17,13 +16,20 @@ export function AuthProvider({ children }) {
     setSessionExpired(false);
   }, []);
 
+  const updateUser = useCallback((user) => {
+    setSession((current) => {
+      const next = { ...current, user };
+      saveSession(next);
+      return next;
+    });
+  }, []);
+
   const signOut = useCallback(() => {
     clearSession();
     setSession(null);
-    queryClient.clear(); // Never show one user's cached data to the next.
+    queryClient.clear();
   }, [queryClient]);
 
-  // Any request rejected with 401 while logged in means the token is no longer valid.
   useEffect(() => {
     setUnauthorizedHandler(() => {
       signOut();
@@ -40,8 +46,9 @@ export function AuthProvider({ children }) {
       sessionExpired,
       signIn,
       signOut,
+      updateUser,
     }),
-    [session, sessionExpired, signIn, signOut],
+    [session, sessionExpired, signIn, signOut, updateUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -137,6 +137,53 @@ describe('EventsPage search and filters', () => {
     expect(api.requests.at(-1).path).toBe('/events');
   });
 
+  it('keeps the filters in a sidebar next to the results', async () => {
+    mockApi({ 'GET /events': [200, [buildEvent({ name: 'Hamlet' })]] });
+    openEvents();
+
+    const sidebar = await screen.findByRole('complementary', { name: 'Event filters' });
+    expect(within(sidebar).getByLabelText('Search')).toBeInTheDocument();
+    expect(within(sidebar).getByRole('button', { name: 'Clear filters' })).toBeDisabled();
+  });
+
+  it('opens the filters in a popup on smaller screens, updating results live', async () => {
+    const api = mockApi({
+      'GET /events': [200, [buildEvent({ name: 'Hamlet' }), buildEvent({ name: 'T20 Final', category: 'sports' })]],
+      'GET /events/search': [200, [buildEvent({ name: 'T20 Final', category: 'sports' })]],
+    });
+    const { user } = openEvents();
+    await screen.findByRole('article', { name: 'Hamlet' });
+
+    await user.click(screen.getByRole('button', { name: 'Filters' }));
+    const dialog = screen.getByRole('dialog', { name: 'Filters' });
+    await user.selectOptions(within(dialog).getByLabelText('Category'), 'sports');
+
+    expect(await within(dialog).findByRole('button', { name: 'Show 1 event' })).toBeInTheDocument();
+    expect(api.requests.at(-1).query).toEqual({ category: 'sports' });
+
+    await user.click(within(dialog).getByRole('button', { name: 'Show 1 event' }));
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeInTheDocument();
+    expect(screen.queryByRole('article', { name: 'Hamlet' })).not.toBeInTheDocument();
+  });
+
+  it('clears every filter from the popup', async () => {
+    const api = mockApi({
+      'GET /events': [200, [buildEvent({ name: 'Hamlet' })]],
+      'GET /events/search': [200, []],
+    });
+    const { user } = openEvents('/?venue=pune&maxPrice=500');
+    await screen.findByText('No events match your filters');
+
+    await user.click(screen.getByRole('button', { name: 'Filters, 2 active' }));
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Clear filters' }));
+
+    expect(await screen.findByRole('article', { name: 'Hamlet' })).toBeInTheDocument();
+    expect(within(screen.getByRole('dialog')).getByLabelText('Venue')).toHaveValue('');
+    expect(api.requests.at(-1).path).toBe('/events');
+  });
+
   it('shows validation errors from the search API', async () => {
     mockApi({
       'GET /events/search': [

@@ -2,6 +2,8 @@ import { LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
+import { ThemeToggle } from './ThemeToggle.jsx';
+import { Avatar } from './ui/Avatar.jsx';
 import { Logo } from './ui/Logo.jsx';
 
 const linkClass = ({ isActive }) =>
@@ -37,7 +39,25 @@ function RoleBadge({ role }) {
   );
 }
 
-/** Sticky top bar: brand, page links, current user and logout. Collapses to a menu on mobile. */
+function ProfileLink({ user, onNavigate }) {
+  return (
+    <NavLink
+      to="/profile"
+      aria-label="My profile"
+      onClick={onNavigate}
+      className={({ isActive }) =>
+        `flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-surface-container ${
+          isActive ? 'bg-surface-container' : ''
+        }`
+      }
+    >
+      <Avatar user={user} />
+      <span className="text-label-lg font-semibold">{user.name}</span>
+      <RoleBadge role={user.role} />
+    </NavLink>
+  );
+}
+
 export function Navbar() {
   const { user, isAdmin, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,31 +75,31 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="hidden items-center gap-4 md:flex">
-          <div className="flex items-center gap-2">
-            <span className="text-label-lg font-semibold">{user.name}</span>
-            <RoleBadge role={user.role} />
+        <div className="flex items-center gap-2 md:gap-3">
+          <ThemeToggle />
+          <div className="hidden items-center gap-3 md:flex">
+            <ProfileLink user={user} />
+            <button
+              type="button"
+              onClick={signOut}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-outline px-3.5 py-1.5 text-label-lg font-semibold hover:bg-surface-container"
+            >
+              <LogOut className="size-4" aria-hidden="true" />
+              Logout
+            </button>
           </div>
+
           <button
             type="button"
-            onClick={signOut}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-outline px-3.5 py-1.5 text-label-lg font-semibold hover:bg-surface-container"
+            className="rounded-lg p-2 hover:bg-surface-container md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <LogOut className="size-4" aria-hidden="true" />
-            Logout
+            {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
-
-        <button
-          type="button"
-          className="rounded-lg p-2 hover:bg-surface-container md:hidden"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
-        </button>
       </div>
 
       {menuOpen && (
@@ -88,10 +108,7 @@ export function Navbar() {
             <NavLinks isAdmin={isAdmin} onNavigate={closeMenu} />
           </nav>
           <div className="flex items-center justify-between border-t border-outline-variant pt-3">
-            <div className="flex items-center gap-2">
-              <span className="text-label-lg font-semibold">{user.name}</span>
-              <RoleBadge role={user.role} />
-            </div>
+            <ProfileLink user={user} onNavigate={closeMenu} />
             <button
               type="button"
               onClick={signOut}

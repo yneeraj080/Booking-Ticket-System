@@ -5,11 +5,6 @@ import { toEventResponse } from './event.presenter.js';
 const duplicateCode = (code) => new ConflictError(`An event with code ${code} already exists`);
 const eventNotFound = () => new NotFoundError('Event not found');
 
-/**
- * Runs a write and translates Prisma's constraint errors into domain errors.
- * The database (unique index on `code`, primary key) is the source of truth,
- * so there is no racy "check first, then write" step.
- */
 async function writeEvent(operation, code) {
   try {
     return toEventResponse(await operation());
@@ -20,14 +15,12 @@ async function writeEvent(operation, code) {
   }
 }
 
-/** Event catalogue business logic. */
 export function createEventsService({ prisma }) {
   const createEvent = (data) => writeEvent(() => prisma.event.create({ data }), data.code);
 
   const updateEvent = (id, changes) =>
     writeEvent(() => prisma.event.update({ where: { id }, data: changes }), changes.code);
 
-  /** Atomic increment, so it is safe alongside concurrent bookings. */
   const addSeats = (id, seats) =>
     writeEvent(() =>
       prisma.event.update({ where: { id }, data: { seatsAvailable: { increment: seats } } }),
@@ -37,10 +30,6 @@ export function createEventsService({ prisma }) {
     await writeEvent(() => prisma.event.delete({ where: { id } }));
   }
 
-  /**
-   * Upcoming events (not started yet) matching every given filter, soonest first.
-   * Text filters are partial and case-insensitive; ranges are inclusive.
-   */
   async function searchUpcoming({ name, venue, category, dateFrom, dateTo, minPrice, maxPrice } = {}) {
     const where = {
       startsAt: { gt: new Date(), gte: dateFrom, lte: dateTo },
@@ -57,7 +46,6 @@ export function createEventsService({ prisma }) {
     return events.map(toEventResponse);
   }
 
-  /** Every event that has not started yet, soonest first. */
   const listUpcoming = () => searchUpcoming();
 
   async function getEvent(id) {

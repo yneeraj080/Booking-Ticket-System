@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** Schema for a route with a numeric `:id` parameter, e.g. idParamsSchema('Event'). */
 export const idParamsSchema = (resource) =>
   z.object({
     id: z.coerce

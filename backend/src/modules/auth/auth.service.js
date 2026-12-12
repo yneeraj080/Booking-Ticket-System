@@ -5,7 +5,6 @@ import { isUniqueViolation } from '../../lib/prismaErrors.js';
 import { signToken } from '../../lib/tokens.js';
 import { toPublicUser } from './user.presenter.js';
 
-/** Registration and login business logic. */
 export function createAuthService({ prisma }) {
   async function register({ name, email, password }) {
     const existing = await prisma.user.findUnique({ where: { email } });
@@ -14,13 +13,11 @@ export function createAuthService({ prisma }) {
     const passwordHash = await bcrypt.hash(password, config.bcryptRounds);
 
     try {
-      // Self-registration always creates a regular user; admins are seeded.
       const user = await prisma.user.create({
         data: { name, email, passwordHash, role: 'USER' },
       });
       return { user: toPublicUser(user), token: signToken(user) };
     } catch (error) {
-      // Two simultaneous sign-ups with the same email: the DB constraint wins.
       if (isUniqueViolation(error)) throw new ConflictError('Email is already registered');
       throw error;
     }
@@ -29,7 +26,6 @@ export function createAuthService({ prisma }) {
   async function login({ email, password }) {
     const user = await prisma.user.findUnique({ where: { email } });
 
-    // Same error for "no such user" and "wrong password" so emails cannot be probed.
     const passwordMatches = user ? await bcrypt.compare(password, user.passwordHash) : false;
     if (!passwordMatches) throw new UnauthorizedError('Invalid email or password');
 

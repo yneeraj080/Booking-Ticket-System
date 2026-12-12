@@ -5,7 +5,7 @@ const VARIANTS = {
     'bg-primary text-on-primary hover:bg-primary-hover disabled:bg-surface-container-high disabled:text-on-surface-muted',
   secondary: 'border border-outline bg-surface text-on-surface hover:bg-surface-container',
   ghost: 'text-primary hover:bg-primary-container',
-  danger: 'bg-error text-white hover:bg-red-700',
+  danger: 'bg-error text-on-error hover:bg-error-hover',
   'danger-outline': 'border border-error/60 bg-surface text-error hover:bg-error-container',
 };
 
@@ -15,7 +15,6 @@ const SIZES = {
   icon: 'p-2',
 };
 
-/** The app's one button. `loading` disables it and shows a spinner. */
 export function Button({
   variant = 'primary',
   size = 'md',

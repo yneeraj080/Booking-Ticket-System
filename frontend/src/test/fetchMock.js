@@ -1,6 +1,5 @@
 import { vi } from 'vitest';
 
-/** A JSON (or empty, for 204) Response like the backend sends. */
 export function jsonResponse(status, body) {
   return new Response(status === 204 ? null : JSON.stringify(body), {
     status,
@@ -8,12 +7,6 @@ export function jsonResponse(status, body) {
   });
 }
 
-/**
- * Replaces global fetch with a tiny fake backend.
- * `routes` maps "METHOD /path" (path without the /api base or query string) to either
- * a `[status, body]` pair or a function `(request) => [status, body]`.
- * Returns the mock, whose `requests` array records every call for assertions.
- */
 export function mockApi(routes) {
   const requests = [];
 
